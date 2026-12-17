@@ -171,15 +171,8 @@
     font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(74,14,24,.3)
   }
   .music[aria-pressed="false"]{opacity:.55}
-  /* ---------- Our song ---------- */
-  .song{display:grid;justify-items:center;text-align:center;gap:10px;padding-block:24px 8px}
-  .song .eyebrow{color:var(--gold-deep)}
-  .song-title{margin:0;font-family:var(--script);font-size:clamp(38px,11vw,48px);line-height:1.1;color:var(--maroon)}
-  .song-frame{width:min(100%,22rem);aspect-ratio:16/9;padding:6px;margin-top:6px;border-radius:14px;
-    background:linear-gradient(180deg,#fffaf0,var(--ivory-2));box-shadow:0 0 0 1px rgba(194,154,69,.6),0 22px 40px -26px rgba(74,40,12,.6)}
-  .song-frame > *{width:100%;height:100%;border:0;border-radius:9px;display:block;background:#1d120c}
-  .song-credit{margin:4px 0 0;font-size:15px;color:var(--ink-soft);font-style:italic;max-width:30ch;text-wrap:balance}
-  .song-credit i{font-style:normal}
+  /* the song plays from a tiny YouTube player kept out of the way */
+  .yt-host{position:fixed;left:0;bottom:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1}
   .music:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
   /* ---------- Hero ---------- */
@@ -444,6 +437,7 @@
   <div class="kasavu flip"></div>
 </div>
 
+<div class="yt-host" aria-hidden="true"><div id="ytSong"></div></div>
 <button class="music" id="musicBtn" aria-pressed="false" aria-label="Toggle music" hidden>♫</button>
 
 <div class="lightbox" id="lightbox" hidden>
@@ -537,13 +531,6 @@
   </section>
 
   <div class="wrap">
-    <section class="song" id="song" aria-label="Our song">
-      <span class="eyebrow">Our song</span>
-      <p class="song-title">Varnajaalam</p>
-      <div class="song-frame"><div id="ytSong"></div></div>
-      <p class="song-credit">From <i>Bethlehem Kudumba Unit</i><br><span style="white-space:nowrap">K. S. Harisankar &amp; Poornima Kannan</span></p>
-    </section>
-
     <section class="finale" id="bless">
       <div class="fin-orn" aria-hidden="true"><svg class="cross" viewBox="0 0 100 130"><use href="#sleeva"/></svg></div>
       <h2>Bless us with <span class="amp">your presence</span></h2>
@@ -764,7 +751,7 @@
       if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("wait"); io.observe(el); }
     });
   }
-  watchReveals(document.querySelectorAll(".verse, .save, .count, .story, .band-quote, .moments h2, .event, .song, .fin-arch, .fin-close"));
+  watchReveals(document.querySelectorAll(".verse, .save, .count, .story, .band-quote, .moments h2, .event, .fin-arch, .fin-close"));
 
 
   /* ----- Countdown ----- */
@@ -924,14 +911,15 @@
   const musicBtn = document.getElementById("musicBtn");
   let musicWanted = true;
 
-  /* Our song plays through YouTube's own player (it stays visible in the "Our song" card).
+  /* Our song plays through a tiny YouTube player.
      If YouTube can't load, the little music box plays instead. */
-  const SONG = "7ehAme-SRGI";          // Varnajaalam, official audio (Vishnu Vijay - Topic)
+  const SONG = "2fEflC4nz_M";          // Varnajaalam, karaoke (instrumental) version
   let yt = null, ytReady = false, ytFailed = false, songOn = false, wantSong = false, fadeTimer = null;
   window.onYouTubeIframeAPIReady = () => {
     yt = new YT.Player("ytSong", {
       videoId: SONG,
-      playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+      width: 2, height: 2,
+      playerVars: { playsinline: 1, rel: 0, controls: 0, disablekb: 1, modestbranding: 1 },
       events: {
         onReady: () => { ytReady = true; if (wantSong) songPlay(true); },
         onError: () => { ytFailed = true; if (wantSong && musicWanted) boxStart(); },
