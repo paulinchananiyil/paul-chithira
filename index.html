@@ -171,6 +171,15 @@
     font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(74,14,24,.3)
   }
   .music[aria-pressed="false"]{opacity:.55}
+  /* ---------- Our song ---------- */
+  .song{display:grid;justify-items:center;text-align:center;gap:10px;padding-block:24px 8px}
+  .song .eyebrow{color:var(--gold-deep)}
+  .song-title{margin:0;font-family:var(--script);font-size:clamp(38px,11vw,48px);line-height:1.1;color:var(--maroon)}
+  .song-frame{width:min(100%,22rem);aspect-ratio:16/9;padding:6px;margin-top:6px;border-radius:14px;
+    background:linear-gradient(180deg,#fffaf0,var(--ivory-2));box-shadow:0 0 0 1px rgba(194,154,69,.6),0 22px 40px -26px rgba(74,40,12,.6)}
+  .song-frame > *{width:100%;height:100%;border:0;border-radius:9px;display:block;background:#1d120c}
+  .song-credit{margin:4px 0 0;font-size:15px;color:var(--ink-soft);font-style:italic;max-width:30ch;text-wrap:balance}
+  .song-credit i{font-style:normal}
   .music:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
   /* ---------- Hero ---------- */
@@ -528,6 +537,13 @@
   </section>
 
   <div class="wrap">
+    <section class="song" id="song" aria-label="Our song">
+      <span class="eyebrow">Our song</span>
+      <p class="song-title">Varnajaalam</p>
+      <div class="song-frame"><div id="ytSong"></div></div>
+      <p class="song-credit">From <i>Bethlehem Kudumba Unit</i><br><span style="white-space:nowrap">K. S. Harisankar &amp; Poornima Kannan</span></p>
+    </section>
+
     <section class="finale" id="bless">
       <div class="fin-orn" aria-hidden="true"><svg class="cross" viewBox="0 0 100 130"><use href="#sleeva"/></svg></div>
       <h2>Bless us with <span class="amp">your presence</span></h2>
@@ -748,7 +764,7 @@
       if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("wait"); io.observe(el); }
     });
   }
-  watchReveals(document.querySelectorAll(".verse, .save, .count, .story, .band-quote, .moments h2, .event, .fin-arch, .fin-close"));
+  watchReveals(document.querySelectorAll(".verse, .save, .count, .story, .band-quote, .moments h2, .event, .song, .fin-arch, .fin-close"));
 
 
   /* ----- Countdown ----- */
@@ -899,15 +915,48 @@
     });
     loopTimer = setTimeout(playLoop, (total + 1.2) * 1000);
   }
-  function startMusic(){
+  function boxStart(){
     try{ audio(); playing = true; playLoop(); musicBtn.setAttribute("aria-pressed", "true"); }catch(e){}
   }
-  function stopMusic(){ playing = false; clearTimeout(loopTimer); if (master){ master.gain.setTargetAtTime(0, ac.currentTime, .2); setTimeout(()=>{ if(!playing) master.gain.value=.6; }, 800);} musicBtn.setAttribute("aria-pressed", "false"); }
+  function boxStop(){ playing = false; clearTimeout(loopTimer); if (master){ master.gain.setTargetAtTime(0, ac.currentTime, .2); setTimeout(()=>{ if(!playing) master.gain.value=.6; }, 800);} musicBtn.setAttribute("aria-pressed", "false"); }
   function chime(){ if (!ac || !playing) return; [0,4,7,12].forEach((st,i)=>note(G4*2*Math.pow(2,st/12), ac.currentTime + i*.08, .3, .1)); }
 
   const musicBtn = document.getElementById("musicBtn");
   let musicWanted = true;
-  musicBtn.addEventListener("click", () => { musicWanted = !playing; playing ? stopMusic() : startMusic(); });
+
+  /* Our song plays through YouTube's own player (it stays visible in the "Our song" card).
+     If YouTube can't load, the little music box plays instead. */
+  const SONG = "7ehAme-SRGI";          // Varnajaalam, official audio (Vishnu Vijay - Topic)
+  let yt = null, ytReady = false, ytFailed = false, songOn = false, wantSong = false, fadeTimer = null;
+  window.onYouTubeIframeAPIReady = () => {
+    yt = new YT.Player("ytSong", {
+      videoId: SONG,
+      playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+      events: {
+        onReady: () => { ytReady = true; if (wantSong) songPlay(true); },
+        onError: () => { ytFailed = true; if (wantSong && musicWanted) boxStart(); },
+        onStateChange: e => {
+          if (e.data === YT.PlayerState.PLAYING){ songOn = true; musicBtn.setAttribute("aria-pressed", "true"); if (playing) boxStop(); }
+          if (e.data === YT.PlayerState.PAUSED){ songOn = false; musicBtn.setAttribute("aria-pressed", "false"); }
+          if (e.data === YT.PlayerState.ENDED){ yt.seekTo(0); yt.playVideo(); }   // play it again
+        }
+      }
+    });
+  };
+  (() => { const t = document.createElement("script"); t.src = "https://www.youtube.com/iframe_api"; t.async = true;
+    t.onerror = () => { ytFailed = true; }; document.head.appendChild(t); })();
+  function songPlay(fadeIn){
+    if (!ytReady){ wantSong = true; return; }
+    clearInterval(fadeTimer);
+    if (fadeIn){
+      let v = 0; yt.setVolume(0);
+      setTimeout(() => { fadeTimer = setInterval(() => { v = Math.min(80, v + 4); yt.setVolume(v); if (v >= 80) clearInterval(fadeTimer); }, 120); }, 1800);
+    } else yt.setVolume(80);
+    yt.playVideo();
+  }
+  function startMusic(fadeIn){ musicWanted = true; if (!ytFailed) songPlay(fadeIn); else boxStart(); }
+  function stopMusic(){ musicWanted = false; wantSong = false; if (ytReady) yt.pauseVideo(); boxStop(); }
+  musicBtn.addEventListener("click", () => { (songOn || playing) ? stopMusic() : startMusic(false); });
 
   /* ----- Jasmine falling as the doors open ----- */
   function jasmine(n){
@@ -934,6 +983,9 @@
     cover.classList.add("opening");
     try { audio(); ringBells(); } catch (e) {}
     musicBtn.hidden = false; musicBtn.setAttribute("aria-pressed", "true");
+    if (musicWanted) startMusic(true);
+    // if YouTube still hasn't answered a few seconds later, play the music box instead
+    setTimeout(() => { if (musicWanted && !songOn && !playing && !ytReady) { ytFailed = true; wantSong = false; boxStart(); } }, 5000);
     jasmine(44);
     const arrive = () => {
       window.scrollTo(0, 0);
@@ -944,7 +996,7 @@
       hb.style.animation = "none"; hb.offsetHeight; hb.style.animation = "";
       document.querySelectorAll(".hero .rise").forEach(el => { el.style.animation = "none"; el.offsetHeight; el.style.animation = ""; });
     };
-    if (calm) { setTimeout(arrive, 200); setTimeout(() => { if (musicWanted && !playing) startMusic(); }, 300); return; }
+    if (calm) { setTimeout(arrive, 200); return; }
 
     // once the doors are mostly open, walk through: grow the doorway until it fills the screen
     const veil = document.createElement("div"); veil.className = "veil"; document.body.appendChild(veil);
@@ -967,7 +1019,6 @@
       requestAnimationFrame(() => { veil.classList.add("off"); });
       setTimeout(() => veil.remove(), 1500);
     }, 2750);
-    setTimeout(() => { if (musicWanted && !playing) startMusic(); }, 3100);
   });
 </script>
 </body>
