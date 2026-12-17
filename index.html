@@ -914,7 +914,7 @@
   /* Our song plays through a tiny YouTube player.
      If YouTube can't load, the little music box plays instead. */
   const SONG = "2fEflC4nz_M";          // Varnajaalam, karaoke (instrumental) version
-  const SONG_START = 3;                // seconds into the video where the song should begin
+  const SONG_START = 5;                // seconds into the video where the song should begin
   let yt = null, ytReady = false, ytFailed = false, songOn = false, wantSong = false, fadeTimer = null;
   window.onYouTubeIframeAPIReady = () => {
     yt = new YT.Player("ytSong", {
