@@ -7,7 +7,7 @@
 <title>Paul &amp; Chithira</title>
 <meta name="theme-color" content="#1b1511">
 <meta property="og:title" content="Paul &amp; Chithira · 27 &amp; 30 January 2027">
-<meta property="og:description" content="Join us for our engagement and wedding. Tap to open your invitation.">
+<meta property="og:description" content="Bless us with your presence at our engagement and wedding. Tap to open your invitation.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b8894a'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='26' fill='%23fbf3e4'%3EP%26C%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="photos/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -222,6 +222,12 @@
   .btn:hover{background:rgba(226,201,156,.12)}
   .btn:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
 
+  /* ---------- Blessing ---------- */
+  .bless{display:grid;gap:18px;text-align:center;justify-items:center}
+  .bless h2{font-size:clamp(34px,9vw,50px);line-height:1.05}
+  .bless-card{display:grid;gap:14px;justify-items:center;max-width:36ch;padding:30px 24px;border:1px solid rgba(184,137,74,.45);background:#fcf7f0;box-shadow:0 24px 50px -34px rgba(143,102,48,.5)}
+  .bless-card p{margin:0;color:var(--ink-soft);font-family:var(--serif);font-size:clamp(19px,5vw,22px);line-height:1.45}
+  .bless-sign{margin-top:6px;font-family:var(--serif);font-style:italic;font-size:24px;color:var(--ink)}
   /* ---------- RSVP ---------- */
   .rsvp{display:grid;gap:18px}
   .rsvp h2{font-size:clamp(36px,10vw,52px);line-height:1}
@@ -384,36 +390,14 @@
   </section>
 
   <div class="wrap">
-    <section class="rsvp" id="rsvp">
-      <span class="eyebrow">Kindly respond</span>
-      <h2>Will you <span class="amp">join us?</span></h2>
-      <p>Tell us which celebrations you’ll attend and how many of you are coming, so we can save your seats.</p>
-      <form id="rsvpForm" novalidate>
-        <div class="field">
-          <label for="rsvpName">Your name</label>
-          <input type="text" id="rsvpName" autocomplete="name" placeholder="Name as on the invite">
-          <span class="err" id="nameErr" hidden>Please add your name so we know who’s coming.</span>
-        </div>
-        <fieldset class="field">
-          <legend>Attending</legend>
-          <div class="checks" id="rsvpEvents"></div>
-          <span class="err" id="eventErr" hidden>Pick at least one celebration.</span>
-        </fieldset>
-        <div class="field">
-          <label id="guestLabel">Number of guests, including you</label>
-          <div class="stepper" role="group" aria-labelledby="guestLabel">
-            <button type="button" id="guestMinus" aria-label="One fewer guest">−</button>
-            <output id="guestCount" aria-live="polite">1</output>
-            <button type="button" id="guestPlus" aria-label="One more guest">+</button>
-          </div>
-        </div>
-        <div class="field">
-          <label for="rsvpNote">A note for us (optional)</label>
-          <textarea id="rsvpNote" rows="2" placeholder="Wishes, dietary needs, anything else"></textarea>
-        </div>
-        <button type="submit" class="btn send">Confirm on WhatsApp ♡</button>
-        <p class="status" id="rsvpStatus" role="status"></p>
-      </form>
+    <section class="bless" id="bless">
+      <span class="eyebrow">With love &amp; gratitude</span>
+      <h2>Bless us with <span class="amp">your presence</span></h2>
+      <div class="bless-card">
+        <p>Your love has carried us this far. As we begin our life together, it would mean the world to have you beside us.</p>
+        <p>Come, share our joy, and bless our new beginning on our special day.</p>
+        <span class="bless-sign">Paul <span class="amp">&amp;</span> Chithira</span>
+      </div>
     </section>
 
     <footer>
@@ -480,8 +464,6 @@
     ]
   };
 
-  // WhatsApp number that receives RSVPs, with country code and no "+", e.g. "919876543210".
-  const RSVP_PHONE = "";
   /* ===================================================================== */
 
   const tz = { timeZone: "Asia/Kolkata" };
@@ -625,42 +607,8 @@
       if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("wait"); io.observe(el); }
     });
   }
-  watchReveals(document.querySelectorAll(".save, .count, .story, .band-quote, .moments h2, .event, .rsvp form, footer"));
+  watchReveals(document.querySelectorAll(".save, .count, .story, .band-quote, .moments h2, .event, .bless-card, footer"));
 
-  // RSVP
-  (function(){
-    const box = document.getElementById("rsvpEvents");
-    box.innerHTML = EVENTS.map(e =>
-      `<label class="check"><input type="checkbox" value="${e.id}" checked> <span>${esc(e.name)} <small>${fmt(at(e), { day: "numeric", month: "short" })}</small></span></label>`
-    ).join("");
-    let guests = 1;
-    const out = document.getElementById("guestCount");
-    const setGuests = n => { guests = Math.min(20, Math.max(1, n)); out.textContent = guests; };
-    document.getElementById("guestMinus").onclick = () => setGuests(guests - 1);
-    document.getElementById("guestPlus").onclick = () => setGuests(guests + 1);
-
-    document.getElementById("rsvpForm").addEventListener("submit", ev => {
-      ev.preventDefault();
-      const name = document.getElementById("rsvpName").value.trim();
-      const picked = [...box.querySelectorAll("input:checked")].map(i => EVENTS.find(e => e.id === i.value));
-      document.getElementById("nameErr").hidden = !!name;
-      document.getElementById("eventErr").hidden = picked.length > 0;
-      if (!name) { document.getElementById("rsvpName").focus(); return; }
-      if (!picked.length) return;
-      const note = document.getElementById("rsvpNote").value.trim();
-      const text = [
-        `RSVP for Paul & Chithira's wedding ♡`,
-        `Name: ${name}`,
-        `Guests: ${guests}`,
-        `Attending: ${picked.map(e => `${e.name} (${fmt(at(e), { day: "numeric", month: "short" })})`).join(", ")}`,
-        note ? `Note: ${note}` : ""
-      ].filter(Boolean).join("\n");
-      const url = (RSVP_PHONE ? `https://wa.me/${RSVP_PHONE}` : "https://wa.me/") + "?text=" + encodeURIComponent(text);
-      window.open(url, "_blank", "noopener");
-      document.getElementById("rsvpStatus").textContent =
-        "WhatsApp is opening with your reply. Press send there to confirm your seats.";
-    });
-  })();
 
   /* ----- Share (only once the card is online, so guests share a real link) ----- */
   (function(){
