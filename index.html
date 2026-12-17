@@ -235,12 +235,27 @@
   .btn:hover{background:rgba(226,201,156,.12)}
   .btn:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
 
-  /* ---------- Blessing ---------- */
-  .bless{display:grid;gap:18px;text-align:center;justify-items:center}
-  .bless h2{font-size:clamp(34px,9vw,50px);line-height:1.05}
-  .bless-card{display:grid;gap:14px;justify-items:center;max-width:36ch;padding:30px 24px;border:1px solid rgba(184,137,74,.45);background:#fcf7f0;box-shadow:0 24px 50px -34px rgba(143,102,48,.5)}
-  .bless-card p{margin:0;color:var(--ink-soft);font-family:var(--serif);font-size:clamp(19px,5vw,22px);line-height:1.45}
-  .bless-sign{margin-top:6px;font-family:var(--serif);font-style:italic;font-size:24px;color:var(--ink)}
+  /* ---------- Closing ---------- */
+  .finale{display:grid;justify-items:center;text-align:center;gap:26px;padding-block:28px 104px}
+  .fin-orn{display:flex;align-items:center;gap:14px;color:var(--gold)}
+  .fin-orn i{display:block;width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .fin-orn i:last-child{transform:scaleX(-1)}
+  .fin-orn svg{width:26px;height:26px;fill:currentColor}
+  .finale h2{font-size:clamp(36px,9.5vw,54px);line-height:1.05;margin:0}
+  .fin-arch{position:relative;max-width:30rem;padding:84px 34px 42px;border-radius:50% 50% 8px 8px/150px 150px 8px 8px;
+    background:linear-gradient(180deg,#fffaf2,#fbf3e7);box-shadow:0 30px 60px -40px rgba(143,102,48,.55);display:grid;gap:16px}
+  .fin-arch::before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(184,137,74,.55);pointer-events:none}
+  .fin-arch::after{content:"";position:absolute;inset:8px;border-radius:50% 50% 4px 4px/142px 142px 4px 4px;border:1px solid rgba(184,137,74,.28);pointer-events:none}
+  .fin-arch p{margin:0;font-family:var(--serif);font-size:clamp(20px,5.2vw,23px);line-height:1.55;color:var(--ink-soft)}
+  .fin-arch p+p{font-style:italic;color:var(--ink)}
+  .fin-close{display:grid;justify-items:center;gap:6px;margin-top:10px}
+  .fin-love{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--gold-deep)}
+  .fin-wait{margin:0;font-family:var(--serif);font-size:clamp(22px,6vw,28px);color:var(--ink)}
+  .fin-sign{font-family:var(--serif);font-weight:300;font-size:clamp(50px,14vw,72px);line-height:1.1;margin-top:10px;color:var(--ink)}
+  .fin-sign .amp{font-size:.7em;margin:0 .08em}
+  .fin-date{font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--gold-deep)}
+  .finale .share{border-color:var(--ink);color:var(--ink);margin-top:14px}
+  .finale .share:hover{background:var(--paper-deep)}
   /* ---------- RSVP ---------- */
   .rsvp{display:grid;gap:18px}
   .rsvp h2{font-size:clamp(36px,10vw,52px);line-height:1}
@@ -268,11 +283,6 @@
   .err{font-family:var(--sans);font-size:12px;color:#9b3a2a}
 
   /* ---------- Footer ---------- */
-  footer{padding-block:72px 96px;text-align:center;display:grid;gap:14px;justify-items:center}
-  footer p{font-style:italic;font-size:22px;color:var(--ink-soft)}
-  footer .sig{font-size:56px;font-weight:300}
-  footer .share{border-color:var(--ink);color:var(--ink);margin-top:10px}
-  footer .share:hover{background:var(--paper-deep)}
   .share-status{font-family:var(--sans);font-size:13px;color:var(--gold-deep);min-height:1.4em}
 
   /* ---------- Small phones ---------- */
@@ -403,22 +413,22 @@
   </section>
 
   <div class="wrap">
-    <section class="bless" id="bless">
-      <span class="eyebrow">With love &amp; gratitude</span>
+    <section class="finale" id="bless">
+      <div class="fin-orn" aria-hidden="true"><i></i><svg viewBox="0 0 40 40"><path d="M20 3c2.2 6.6 6.4 10.8 13 13-6.6 2.2-10.8 6.4-13 13-2.2-6.6-6.4-10.8-13-13 6.6-2.2 10.8-6.4 13-13z"/><circle cx="20" cy="36.5" r="1.6"/></svg><i></i></div>
       <h2>Bless us with <span class="amp">your presence</span></h2>
-      <div class="bless-card">
-        <p>Your love has carried us this far. As we begin our life together, it would mean the world to have you beside us.</p>
-        <p>Come, share our joy, and bless our new beginning on our special day.</p>
-        <span class="bless-sign">Paul <span class="amp">&amp;</span> Chithira</span>
+      <div class="fin-arch">
+        <p>Your love and blessings have carried us to this moment. As we begin our life together, nothing would mean more than having you beside us.</p>
+        <p>Come, share in our joy, and bless our new beginning.</p>
       </div>
-    </section>
-
-    <footer>
-      <p>We cannot wait to celebrate with you.</p>
-      <span class="sig">P <span class="amp">&amp;</span> C</span>
+      <div class="fin-close">
+        <span class="fin-love">With love &amp; gratitude,</span>
+        <p class="fin-wait">We cannot wait to celebrate with you</p>
+        <span class="fin-sign">Paul <span class="amp">&amp;</span> Chithira</span>
+        <span class="fin-date" id="finDate"></span>
+      </div>
       <button type="button" class="btn share" id="shareBtn" hidden>Share the invitation</button>
       <span class="share-status" id="shareStatus" role="status"></span>
-    </footer>
+    </section>
   </div>
   <div class="kasavu flip"></div>
 </main>
@@ -489,6 +499,7 @@
   const days = [...new Set(EVENTS.map(e => fmt(at(e), { day: "2-digit" })))];
   document.getElementById("heroDate").textContent =
     days.join(" · ") + "  " + fmt(when, { month: "long", year: "numeric" }).toUpperCase();
+  document.getElementById("finDate").textContent = document.getElementById("heroDate").textContent;
   document.getElementById("sDow").textContent = fmt(when, { weekday: "long" });
   document.getElementById("sDay").textContent = fmt(when, { day: "numeric" });
   document.getElementById("sMonth").textContent = fmt(when, { month: "long", year: "numeric" });
@@ -619,7 +630,7 @@
       if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("wait"); io.observe(el); }
     });
   }
-  watchReveals(document.querySelectorAll(".save, .count, .story, .band-quote, .moments h2, .event, .bless-card, footer"));
+  watchReveals(document.querySelectorAll(".save, .count, .story, .band-quote, .moments h2, .event, .fin-arch, .fin-close"));
 
 
   /* ----- Share (only once the card is online, so guests share a real link) ----- */
