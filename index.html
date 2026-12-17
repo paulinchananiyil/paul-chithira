@@ -441,8 +441,9 @@
       name: "Engagement & Reception",
       sub: "An evening to celebrate our engagement",
       date: "2027-01-27", time: "16:00", timeText: "4:00 PM onwards",
-      venue: "Malabar Palace",
-      mapQuery: "Malabar Palace, Kerala",
+      venue: "Manuelsons Malabar Palace, Kozhikode",
+      mapQuery: "Manuelsons Malabar Palace, GH Road, Palayam, Kozhikode 673001",
+      mapPlaceId: "ChIJhQ65qzhZpjsRE63AFChoQQk",
       colours: [],
       notes: []
     },
@@ -542,7 +543,7 @@
       ${colours}
       ${notes}
       <div class="actions">
-        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.mapQuery)}">Open location ↗</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.mapQuery)}${e.mapPlaceId ? "&query_place_id=" + e.mapPlaceId : ""}">Open location ↗</a>
         <a class="btn ghost" target="_blank" rel="noopener" href="${calLink(e)}">Add to calendar</a>
       </div>
     </article>`;
