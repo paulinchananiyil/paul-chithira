@@ -296,33 +296,41 @@
   .events h2 .amp{display:block;color:var(--gold-soft);font-size:1.12em}
   .events .head .cross{width:30px;color:var(--gold-soft)}
   .event{position:relative;display:grid;gap:14px;justify-items:center;text-align:center;color:var(--ink);
-    padding:74px 24px 30px;background:linear-gradient(180deg,#fffaf0,var(--ivory-2));
+    padding:70px 22px 30px;background:linear-gradient(180deg,#fffaf0,var(--ivory-2));
     border-radius:999px 999px 8px 8px/150px 150px 8px 8px;box-shadow:0 30px 50px -30px rgba(0,0,0,.6)}
   .event::before{content:"";position:absolute;inset:7px;border-radius:999px 999px 4px 4px/143px 143px 4px 4px;border:1px solid rgba(194,154,69,.7);pointer-events:none}
   .event::after{content:"";position:absolute;inset:11px;border-radius:999px 999px 2px 2px/139px 139px 2px 2px;border:1px solid rgba(194,154,69,.3);pointer-events:none}
   .event .cross{width:26px;color:var(--gold);position:absolute;top:30px;left:50%;transform:translateX(-50%)}
-  .event .kicker{font-family:var(--caps);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
-  .event h3{margin:0;font-family:var(--caps);font-weight:500;font-size:clamp(24px,6.6vw,32px);line-height:1.15;color:var(--maroon)}
-  .event .sub{font-style:italic;color:var(--ink-soft);font-size:19px;margin-top:-6px}
-  .facts{display:grid;gap:12px;margin:6px 0 0;font-size:19px;width:100%}
-  .facts div{display:grid;gap:2px;padding-top:12px;border-top:1px solid rgba(194,154,69,.35)}
-  .facts dt{font-family:var(--caps);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
-  .facts dd{margin:0}
+  .event h3{margin:0;font-family:var(--caps);font-weight:500;font-size:clamp(22px,6.2vw,30px);line-height:1.2;color:var(--maroon);text-wrap:balance}
+  .event .sub{font-style:italic;color:var(--ink-soft);font-size:18px;margin:-6px 0 0}
+  /* the classic invitation date strip:  WEDNESDAY | 27 | 4:00 PM  */
+  .when{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;max-width:21rem;margin:4px 0 2px}
+  .when .side{display:grid;align-content:center;min-height:52px;padding:6px 2px;border-block:1px solid rgba(194,154,69,.6);
+    font-family:var(--caps);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--ink);line-height:1.35}
+  .when .side small{font-family:var(--serif);text-transform:none;letter-spacing:0;font-style:italic;font-weight:400;font-size:14px;color:var(--ink-soft)}
+  .when .mid{display:grid;justify-items:center;padding-inline:14px;line-height:1}
+  .when .mid span{font-family:var(--caps);font-size:10px;letter-spacing:.3em;font-weight:600;color:var(--gold-deep);text-transform:uppercase;padding-left:.3em}
+  .when .mid b{font-weight:400;font-size:58px;line-height:.95;color:var(--maroon);font-variant-numeric:lining-nums;margin:4px 0 2px}
+  .venue{display:grid;justify-items:center;gap:6px;max-width:24ch;font-size:18px;line-height:1.35;color:var(--ink)}
+  .venue svg{width:16px;height:16px;color:var(--gold)}
+  .colours-wrap{display:grid;gap:8px}
   .facts-label{font-family:var(--caps);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
-  .facts .tba{font-style:italic;color:var(--ink-soft)}
   .swatches{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
   .swatch{display:flex;gap:8px;align-items:center;font-size:16px;color:var(--ink-soft)}
   .swatch i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(42,29,20,.25)}
-  .notes{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:18px;color:var(--ink-soft)}
-  .notes.soon{font-style:italic}
-  .event .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+  .notes{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:17px;color:var(--ink-soft);font-style:italic}
+  .event .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;width:100%;max-width:21rem;margin-top:8px}
   .btn{
-    display:inline-flex;align-items:center;gap:8px;font-family:var(--caps);font-size:11px;letter-spacing:.18em;font-weight:600;
-    text-transform:uppercase;text-decoration:none;padding:13px 20px;border:1px solid var(--maroon);color:var(--ivory);background:var(--maroon);cursor:pointer;border-radius:2px
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--caps);font-size:10.5px;letter-spacing:.14em;font-weight:600;
+    text-transform:uppercase;text-decoration:none;padding:13px 10px;border:1px solid var(--maroon);color:var(--ivory);background:var(--maroon);cursor:pointer;border-radius:2px;white-space:nowrap
   }
+  .btn svg{width:14px;height:14px;flex:none}
   .btn:hover{background:#86242f}
   .btn.ghost{background:transparent;color:var(--maroon)}
   .btn.ghost:hover{background:rgba(110,26,38,.07)}
+  .between{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold-soft);font-style:italic;font-size:17px;margin-block:-4px}
+  .between i{height:1px;width:clamp(36px,14vw,64px);background:linear-gradient(90deg,transparent,rgba(230,207,149,.7))}
+  .between i:last-child{transform:scaleX(-1)}
   .btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
   /* ---------- Closing ---------- */
@@ -349,10 +357,10 @@
   /* ---------- Small phones ---------- */
   @media (max-width:380px){
     body{font-size:18px}
-    .event{padding:70px 18px 26px}
-    .facts{font-size:18px}
+    .event{padding:66px 16px 26px}
+    .when .mid{padding-inline:10px}
+    .when .side{letter-spacing:.12em}
     .unit span{letter-spacing:.1em;font-size:8px}
-    .btn{letter-spacing:.12em;padding:13px 16px}
   }
   @media (min-width:760px){
     .wrap{max-width:620px}
@@ -538,6 +546,7 @@
      - time: e.g. "10:30" (24-hour). Leave "" until it's fixed; the card
        shows "To be announced".
      - timeText: how the time reads on the card, e.g. "10:30 AM onwards".
+     - timeNote: a word or two under the time in the date strip, e.g. "Onwards".
      - colours: dress-code colours, e.g. [{ name: "Ivory", hex: "#f4ecd8" }].
      - notes: guest guidelines, one line each.
      ===================================================================== */
@@ -546,7 +555,7 @@
       id: "engagement",
       name: "Engagement & Reception",
       sub: "An evening to celebrate our engagement",
-      date: "2027-01-27", time: "16:00", timeText: "4:00 PM onwards",
+      date: "2027-01-27", time: "16:00", timeText: "4:00 PM onwards", timeNote: "Onwards",
       venue: "Manuelsons Malabar Palace, Kozhikode",
       mapQuery: "Manuelsons Malabar Palace, GH Road, Palayam, Kozhikode 673001",
       mapPlaceId: "ChIJhQ65qzhZpjsRE63AFChoQQk",
@@ -557,7 +566,7 @@
       id: "wedding",
       name: "The Wedding",
       sub: "Holy Matrimony",
-      date: "2027-01-30", time: "16:30", timeText: "Holy Mass at 4:30 PM",
+      date: "2027-01-30", time: "16:30", timeText: "Holy Mass at 4:30 PM", timeNote: "Holy Mass",
       venue: "St. Sebastian’s Syro-Malabar Church, Koodaranhi",
       mapQuery: "St. Sebastian's Syro-Malabar Church, Koodaranhi, Kerala",
       colours: [],
@@ -627,29 +636,34 @@
   }
 
   // Event cards
-  document.getElementById("eventList").innerHTML = EVENTS.map(e => {
+  const PIN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>`;
+  const CAL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>`;
+  const WORDS = ["", "The next day", "Two days later", "Three days later", "Four days later", "Five days later", "Six days later", "A week later"];
+  const clock = e => e.time ? at(e).toLocaleTimeString("en-US", { ...tz, hour: "numeric", minute: "2-digit" }) : "";
+  document.getElementById("eventList").innerHTML = EVENTS.map((e, i) => {
     const d = at(e);
+    const gap = i ? Math.round((Date.parse(e.date) - Date.parse(EVENTS[i - 1].date)) / 864e5) : 0;
+    const between = gap > 0 && gap < WORDS.length ? `<div class="between" aria-hidden="true"><i></i>${WORDS[gap]}<i></i></div>` : "";
     const colours = e.colours.length
-      ? `<div style="display:grid;gap:8px"><span class="facts-label">Colours</span><div class="swatches">${e.colours.map(c =>
+      ? `<div class="colours-wrap"><span class="facts-label">Colours</span><div class="swatches">${e.colours.map(c =>
           `<span class="swatch"><i style="background:${esc(c.hex)}"></i>${esc(c.name)}</span>`).join("")}</div></div>` : "";
-    const notes = e.notes.length
-      ? `<ul class="notes">${e.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>`
-      : `<ul class="notes soon"><li>Dress code and guest notes coming soon.</li></ul>`;
-    return `<article class="event${e.main ? " main" : ""}">
+    const notes = e.notes.length ? `<ul class="notes">${e.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : "";
+    const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.mapQuery)}${e.mapPlaceId ? "&query_place_id=" + e.mapPlaceId : ""}`;
+    return `${between}<article class="event${e.main ? " main" : ""}">
       <svg class="cross" viewBox="0 0 100 130" aria-hidden="true"><use href="#sleeva"/></svg>
-      <span class="kicker">${fmt(d, { weekday: "long" })}</span>
       <h3>${esc(e.name)}</h3>
       <p class="sub">${esc(e.sub)}</p>
-      <dl class="facts">
-        <div><dt>Date</dt><dd>${fmt(d, { day: "numeric", month: "long", year: "numeric" })}</dd></div>
-        <div><dt>Time</dt><dd class="${e.timeText ? "" : "tba"}">${esc(e.timeText || "To be announced")}</dd></div>
-        <div><dt>Venue</dt><dd>${esc(e.venue)}</dd></div>
-      </dl>
+      <div class="when" role="group" aria-label="${fmt(d, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}, ${esc(e.timeText || "time to be announced")}">
+        <span class="side" aria-hidden="true">${fmt(d, { weekday: "long" })}</span>
+        <span class="mid" aria-hidden="true"><span>${fmt(d, { month: "long" })}</span><b>${fmt(d, { day: "numeric" })}</b><span>${fmt(d, { year: "numeric" })}</span></span>
+        <span class="side" aria-hidden="true">${e.time ? esc(clock(e)) : "Time TBA"}${e.timeNote ? `<small>${esc(e.timeNote)}</small>` : ""}</span>
+      </div>
+      <p class="venue">${PIN}<span>${esc(e.venue)}</span></p>
       ${colours}
       ${notes}
       <div class="actions">
-        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.mapQuery)}${e.mapPlaceId ? "&query_place_id=" + e.mapPlaceId : ""}">Open location ↗</a>
-        <a class="btn ghost" target="_blank" rel="noopener" href="${calLink(e)}">Add to calendar</a>
+        <a class="btn" target="_blank" rel="noopener" href="${map}">${PIN}Directions</a>
+        <a class="btn ghost" target="_blank" rel="noopener" href="${calLink(e)}">${CAL}Add to calendar</a>
       </div>
     </article>`;
   }).join("");
