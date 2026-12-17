@@ -454,10 +454,7 @@
     <div class="hero-inner">
       <span class="eyebrow rise">Together with their families</span>
       <h1 class="rise d1">Paul<br><span class="amp">&amp;</span>Chithira</h1>
-      <span class="en rise d1">Paul &amp; Chithira</span>
       <p class="lede rise d2">With hearts full of joy, we invite you to celebrate the beginning of our forever.</p>
-      <span class="date-line rise d3" id="heroDate"></span>
-      <span class="scroll-cue rise d3">Scroll</span>
     </div>
   </section>
 
@@ -620,9 +617,8 @@
 
   // Hero + scratch card show the wedding day
   const days = [...new Set(EVENTS.map(e => fmt(at(e), { day: "2-digit" })))];
-  document.getElementById("heroDate").textContent =
+  document.getElementById("finDate").textContent =
     days.join(" · ") + "  " + fmt(when, { month: "long", year: "numeric" }).toUpperCase();
-  document.getElementById("finDate").textContent = document.getElementById("heroDate").textContent;
   document.getElementById("sDow").textContent = fmt(when, { weekday: "long" });
   document.getElementById("sDay").textContent = fmt(when, { day: "numeric" });
   document.getElementById("sMonth").textContent = fmt(when, { month: "long", year: "numeric" });
