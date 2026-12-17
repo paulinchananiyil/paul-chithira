@@ -5,144 +5,203 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Paul and Chithira invite you to celebrate their wedding.">
 <title>Paul &amp; Chithira</title>
-<meta name="theme-color" content="#1b1511">
+<meta name="theme-color" content="#faf5ea">
 <meta property="og:title" content="Paul &amp; Chithira · 27 &amp; 30 January 2027">
 <meta property="og:description" content="Bless us with your presence at our engagement and wedding. Tap to open your invitation.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b8894a'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='26' fill='%23fbf3e4'%3EP%26C%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%236e1a26'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='26' fill='%23e6cf95'%3EP%26C%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="photos/cover-tap.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Noto+Serif+Malayalam:wght@400;500&display=swap">
 <style>
-  /* Photo-led invitation: ivory card stock, warm kasavu gold, the couple's photos up front. */
+  /* Kerala Syro-Malabar wedding: ivory kasavu, woven gold border, manthrakodi maroon,
+     the Mar Thoma cross, carved church doors and jasmine. */
   :root{
-    --paper:#f8f1e8;
-    --paper-warm:#f3e6da;
-    --paper-deep:#eedfd0;
-    --ink:#1f1a15;
-    --ink-soft:#5d5347;
-    --gold:#b8894a;
-    --gold-deep:#8f6630;
-    --gold-soft:#e2c99c;
-    --cream:#f7efe3;
-    --night:#1b1511;
-    --serif:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
-    --sans:"Jost","Futura","Avenir Next","Segoe UI",sans-serif;
+    --ivory:#faf5ea;
+    --ivory-2:#f3ead8;
+    --ivory-3:#ecdfc6;
+    --ink:#2a1d14;
+    --ink-soft:#64554a;
+    --gold:#c29a45;
+    --gold-deep:#8a6a1f;
+    --gold-soft:#e6cf95;
+    --maroon:#6e1a26;
+    --maroon-deep:#4a0e18;
+    --teak:#5a3420;
+    --serif:"EB Garamond",Garamond,"Times New Roman",serif;
+    --caps:"Cinzel","Trajan Pro",Georgia,serif;
+    --script:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;
+    --ml:"Noto Serif Malayalam","Kartika",serif;
+    --sans:var(--caps);
     color-scheme:light;
   }
   *{box-sizing:border-box}
   [hidden]{display:none!important}
   html{scroll-behavior:smooth}
   body{margin:0;
-    background:linear-gradient(180deg,var(--paper) 0%,var(--paper-warm) 100%) var(--paper);
+    background:
+      repeating-linear-gradient(90deg,rgba(194,154,69,.035) 0 1px,transparent 1px 4px),
+      repeating-linear-gradient(0deg,rgba(194,154,69,.03) 0 1px,transparent 1px 5px),
+      linear-gradient(180deg,var(--ivory) 0%,var(--ivory-2) 100%) var(--ivory);
     color:var(--ink);font-family:var(--serif);
     font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased;
     padding-inline:16px;overflow-x:hidden;
   }
   body.locked{overflow:hidden}
   .wrap{max-width:560px;margin:0 auto}
-  .eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep);font-weight:500}
-  h1,h2{font-weight:300;text-wrap:balance;margin:0}
+  .eyebrow{font-family:var(--caps);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
+  h1,h2{font-weight:400;text-wrap:balance;margin:0}
   p{margin:0}
-  .amp{font-style:italic;color:var(--gold);font-weight:300}
+  .amp{font-family:var(--script);font-weight:400;color:var(--gold-deep);font-style:normal}
+  .ml{font-family:var(--ml);font-weight:400}
+  .cross{display:block;fill:currentColor}
 
-  /* Kasavu border: the gold double stripe of a Kerala set-mundu */
-  .kasavu{height:14px;margin-inline:-16px;position:relative;z-index:2;background:
-    linear-gradient(var(--gold) 0 0) 0 2px/100% 5px no-repeat,
-    linear-gradient(var(--gold-soft) 0 0) 0 10px/100% 1.5px no-repeat}
+  /* Kasavu border: gold stripe, a woven diamond row, a fine stripe, like the edge of a set-mundu */
+  .kasavu{height:22px;margin-inline:-16px;position:relative;z-index:2;background:
+    linear-gradient(var(--gold) 0 0) 0 2px/100% 3px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M7 1 11 5 7 9 3 5z' fill='%23c29a45'/%3E%3Ccircle cx='0' cy='5' r='1.1' fill='%23c29a45'/%3E%3Ccircle cx='14' cy='5' r='1.1' fill='%23c29a45'/%3E%3C/svg%3E") 0 7px/14px 10px repeat-x,
+    linear-gradient(var(--gold) 0 0) 0 19px/100% 1.5px no-repeat}
   .kasavu.flip{transform:scaleY(-1)}
 
   section{padding-block:clamp(56px,13vw,84px)}
 
-  /* slow drift on full-screen photos */
   @keyframes drift{from{transform:scale(1.12)}to{transform:scale(1)}}
   .photo-bg{position:absolute;inset:0;background:center/cover no-repeat;animation:drift 16s cubic-bezier(.2,.6,.2,1) both}
   .photo-bg::after{content:"";position:absolute;inset:0}
 
-  /* ---------- Cover ---------- */
+  /* ---------- Cover: the church doors ---------- */
   .cover{
-    position:fixed;inset:0;z-index:50;display:flex;overflow-y:auto;
-    background:var(--night);color:var(--cream);
-    padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));
-    transition:opacity 1.1s ease, visibility 1.1s;
+    position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;overflow-y:auto;
+    background:
+      radial-gradient(ellipse at 50% 42%,rgba(255,250,236,.9),transparent 62%),
+      repeating-linear-gradient(90deg,rgba(194,154,69,.04) 0 1px,transparent 1px 4px),
+      var(--ivory-2);
+    transition:opacity 1.2s ease, visibility 1.2s;
   }
+  .cover > .kasavu{margin-inline:0;flex:none}
+  .cover > .kasavu:first-child{margin-top:env(safe-area-inset-top,0px)}
+  .cover > .kasavu:last-child{margin-bottom:env(safe-area-inset-bottom,0px)}
   .cover.gone{opacity:0;visibility:hidden}
-  .cover .photo-bg{position:fixed}
-  .cover .photo-bg::after{background:linear-gradient(180deg,rgba(20,14,10,.2) 0%,rgba(20,14,10,.35) 45%,rgba(20,14,10,.78) 100%)}
-  .cover-card{
-    width:min(360px,100%);margin:auto;text-align:center;display:grid;gap:clamp(12px,3.2vh,22px);justify-items:center;
-    padding:clamp(22px,6.5vh,48px) 24px clamp(20px,5.5vh,40px);border:1px solid rgba(226,201,156,.35);position:relative;
+  .cover-card{margin:auto;padding:clamp(12px,3vh,28px) 20px;text-align:center;display:grid;justify-items:center;gap:clamp(8px,1.9vh,16px)}
+  .cover-card .cross{width:clamp(26px,4.6vh,36px);color:var(--gold)}
+  .cover-card .eyebrow{font-size:10px;letter-spacing:.22em;max-width:28ch;line-height:1.7}
+  .cover h1{font-family:var(--script);font-size:clamp(40px,min(12vw,7.4vh),64px);line-height:1.05;color:var(--ink);white-space:nowrap}
+  .cover h1 .amp{font-size:1.05em;margin:0 .1em}
+  .cover .ml{font-size:clamp(13px,2vh,15px);color:var(--ink-soft);letter-spacing:.04em;margin-top:-4px}
+  .cover small{font-family:var(--caps);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;animation:breathe 2.6s ease-in-out infinite}
+  @keyframes breathe{50%{opacity:.45}}
+  .cover.opening small{animation:none;opacity:0;transition:opacity .4s}
+
+  /* the doorway: an arch with two carved teak doors */
+  .doorway{
+    --w:min(270px,68vw,31vh);
+    all:unset;position:relative;display:block;cursor:pointer;
+    width:var(--w);aspect-ratio:3/4.3;
+    border-radius:50% 50% 4px 4px/35% 35% 4px 4px;
+    box-shadow:0 0 0 4px var(--gold),0 0 0 9px var(--ivory),0 0 0 10px var(--gold),0 26px 50px -18px rgba(74,40,12,.55);
+    -webkit-tap-highlight-color:transparent;
   }
-  .cover-card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(226,201,156,.18);pointer-events:none}
-  /* with a photo: no box, names on one line low on the screen so faces stay clear */
-  .cover.has-photo .cover-card{margin:auto auto 3vh;border:0;padding:0 8px;gap:clamp(10px,2.4vh,18px);width:min(460px,100%)}
-  .cover.has-photo .cover-card::before{display:none}
-  .cover.has-photo h1{font-size:clamp(34px,min(11vw,7vh),60px);white-space:nowrap}
-  .cover.has-photo h1 .amp{display:inline;font-size:.75em;margin:0 .14em}
-  .cover.has-photo .seal{width:clamp(60px,10vh,80px);height:clamp(60px,10vh,80px)}
-  .cover .eyebrow{color:var(--gold-soft)}
-  .cover h1{font-size:clamp(34px,min(13vw,10vh),64px);line-height:.95;text-shadow:0 2px 18px rgba(0,0,0,.35)}
-  .cover h1 .amp{display:block;font-size:.6em;margin-block:4px;color:var(--gold-soft)}
-  .seal{
-    width:clamp(64px,14vh,92px);height:clamp(64px,14vh,92px);border-radius:50%;border:0;cursor:pointer;
-    background:radial-gradient(circle at 35% 30%,#d2a764,#8f6630 70%);
-    color:#fbf3e4;font-family:var(--serif);font-style:italic;font-size:clamp(20px,4.2vh,28px);
-    box-shadow:0 6px 22px rgba(0,0,0,.45), inset 0 0 0 5px rgba(255,255,255,.12);
-    animation:pulse 2.6s ease-in-out infinite;
+  .doorway:focus-visible{outline:2px solid var(--maroon);outline-offset:16px}
+  .doorway .clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;perspective:900px;
+    background:radial-gradient(ellipse at 50% 60%,#fff5d6,#f0cf88 55%,#b98a3a)}
+  .doorway .inside{position:absolute;inset:0;background:center/cover no-repeat;transform:scale(1.15);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+  .doorway .glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(255,244,214,.0),rgba(255,236,190,.55) 75%);opacity:1;transition:opacity 2s}
+  .door{position:absolute;top:0;bottom:0;width:50.5%;
+    background:
+      linear-gradient(90deg,rgba(0,0,0,.18),transparent 18%,transparent 82%,rgba(0,0,0,.22)),
+      repeating-linear-gradient(92deg,rgba(255,220,170,.05) 0 2px,transparent 2px 7px),
+      linear-gradient(180deg,#6e4128,var(--teak) 55%,#432515);
+    transition:transform 1.7s cubic-bezier(.55,.06,.25,1);backface-visibility:hidden}
+  .door.l{left:0;transform-origin:left center;box-shadow:inset -3px 0 0 var(--gold),inset -5px 0 0 rgba(0,0,0,.35)}
+  .door.r{right:0;transform-origin:right center;box-shadow:inset 3px 0 0 var(--gold),inset 5px 0 0 rgba(0,0,0,.35)}
+  /* carved panels */
+  .door::before,.door::after{content:"";position:absolute;left:16%;right:16%;border:1.5px solid rgba(230,207,149,.55);
+    box-shadow:inset 0 0 0 4px rgba(0,0,0,.14),inset 0 0 0 5px rgba(230,207,149,.25);border-radius:3px}
+  .door::before{top:30%;height:30%}
+  .door::after{top:66%;bottom:7%}
+  .door.l::before{border-top-right-radius:40% 30%}
+  .door.r::before{border-top-left-radius:40% 30%}
+  .door i{position:absolute;top:61.5%;width:11px;height:11px;border-radius:50%;border:2px solid var(--gold-soft);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+  .door.l i{right:9px}.door.r i{left:9px}
+  .doorway .medal{position:absolute;left:50%;top:13%;width:24%;transform:translateX(-50%);color:var(--gold-soft);filter:drop-shadow(0 1px 1px rgba(0,0,0,.45));transition:opacity .5s}
+  .opening .door.l{transform:rotateY(80deg)}
+  .opening .door.r{transform:rotateY(-80deg)}
+  .opening .doorway .medal{opacity:0}
+  .opening .doorway .inside{transform:scale(1)}
+  .opening .doorway .glow{opacity:0}
+  .opening .doorway{cursor:default}
+
+  /* jasmine blossoms that fall when the doors open */
+  .bloom{position:fixed;top:-30px;left:var(--x);z-index:70;pointer-events:none;width:var(--s);height:var(--s);
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cg fill='%23fffdf6' stroke='%23e8dcc0' stroke-width='.4'%3E%3Cellipse cy='-5' rx='2.7' ry='4.8'/%3E%3Cellipse cy='-5' rx='2.7' ry='4.8' transform='rotate(72)'/%3E%3Cellipse cy='-5' rx='2.7' ry='4.8' transform='rotate(144)'/%3E%3Cellipse cy='-5' rx='2.7' ry='4.8' transform='rotate(216)'/%3E%3Cellipse cy='-5' rx='2.7' ry='4.8' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.5' fill='%23ead38f'/%3E%3C/svg%3E") center/contain no-repeat;
+    filter:drop-shadow(0 2px 2px rgba(90,60,20,.22));
+    animation:fall var(--t) linear var(--d) forwards;opacity:0}
+  .bloom.bud{background:radial-gradient(ellipse at 40% 35%,#fffdf6,#f1e7cf 70%);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;width:calc(var(--s)*.42)}
+  @keyframes fall{
+    0%{opacity:0;transform:translate(0,0) rotate(0)}
+    8%{opacity:1}
+    50%{transform:translate(var(--sway),55vh) rotate(calc(var(--r)*.5))}
+    100%{opacity:.9;transform:translate(calc(var(--sway)*-.4),112vh) rotate(var(--r))}
   }
-  .seal:focus-visible{outline:2px solid var(--gold-soft);outline-offset:5px}
-  @keyframes pulse{50%{transform:scale(1.05)}}
-  .cover small{font-family:var(--sans);font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:rgba(247,239,227,.7)}
 
   /* ---------- Music toggle ---------- */
   .music{
     position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;
-    width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);
-    font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(31,26,21,.25)
+    width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:var(--maroon);color:var(--gold-soft);
+    font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(74,14,24,.3)
   }
   .music[aria-pressed="false"]{opacity:.55}
   .music:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
   /* ---------- Hero ---------- */
-  .hero{position:relative;margin-inline:-16px;padding-inline:16px;padding-block:clamp(48px,11vw,88px) clamp(48px,9vw,72px);overflow:hidden}
+  .hero{position:relative;margin-inline:-16px;padding-inline:16px;padding-block:clamp(48px,11vw,88px) clamp(48px,9vw,72px);overflow:hidden;text-align:center}
   .hero .photo-bg{display:none}
-  .hero-inner{position:relative;display:grid;gap:24px;width:100%;max-width:560px;margin:0 auto}
-  .hero h1{font-size:clamp(50px,18vw,112px);line-height:.88;letter-spacing:-.01em}
-  .hero h1 .amp{font-size:.62em;margin-right:.08em}
+  .hero-inner{position:relative;display:grid;gap:20px;justify-items:center;width:100%;max-width:560px;margin:0 auto}
+  .hero h1{font-family:var(--script);font-size:clamp(46px,13vw,104px);line-height:1.05;white-space:nowrap}
+  .hero h1 .amp{font-size:1.05em;margin:0 .1em}
+  .hero .ml{font-size:16px;color:var(--ink-soft);margin-top:-8px}
   .hero .lede{font-size:21px;color:var(--ink-soft);max-width:30ch;font-style:italic}
-  .hero .date-line{font-family:var(--sans);font-size:12px;letter-spacing:.3em;color:var(--ink-soft);font-variant-numeric:tabular-nums}
-  .scroll-cue{font-family:var(--sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);display:flex;gap:10px;align-items:center}
-  .scroll-cue::after{content:"";width:40px;height:1px;background:var(--gold)}
-  /* with a photo: names sit over the picture */
-  .hero.photo{min-height:88vh;min-height:min(92svh,920px);display:flex;align-items:flex-end;color:var(--cream);padding-block:120px 56px;margin-top:-14px}
+  .hero .date-line{font-family:var(--caps);font-size:12px;letter-spacing:.28em;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .scroll-cue{font-family:var(--caps);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-soft);display:flex;flex-direction:column;gap:10px;align-items:center}
+  .scroll-cue::after{content:"";width:1px;height:34px;background:linear-gradient(var(--gold),transparent)}
+  .hero.photo{min-height:88vh;min-height:min(92svh,920px);display:flex;align-items:flex-end;color:var(--ivory);padding-block:120px 48px;margin-top:-22px}
   .hero.photo .photo-bg{display:block}
-  .hero.photo .photo-bg::after{background:linear-gradient(180deg,rgba(20,14,10,0) 35%,rgba(20,14,10,.45) 65%,rgba(20,14,10,.82) 100%)}
-  .hero.photo h1{text-shadow:0 2px 24px rgba(0,0,0,.3);font-size:clamp(40px,12.5vw,96px);white-space:nowrap}
+  .hero.photo .photo-bg::after{background:linear-gradient(180deg,rgba(30,14,8,0) 35%,rgba(30,14,8,.45) 64%,rgba(30,14,8,.85) 100%)}
+  .hero.photo h1{text-shadow:0 2px 24px rgba(0,0,0,.35)}
   .hero.photo h1 br{display:none}
-  .hero.photo h1 .amp{margin:0 .12em}
-  .hero.photo .hero-inner{gap:16px}
+  .hero.photo .hero-inner{gap:14px}
   .hero.photo .lede{display:none}
   .hero.photo .amp,.hero.photo .eyebrow{color:var(--gold-soft)}
-  .hero.photo .lede,.hero.photo .date-line,.hero.photo .scroll-cue{color:rgba(247,239,227,.88)}
-  .hero.photo .scroll-cue::after{background:var(--gold-soft)}
+  .hero.photo .ml,.hero.photo .date-line,.hero.photo .scroll-cue{color:rgba(250,245,234,.9)}
+  .hero.photo .scroll-cue::after{background:linear-gradient(var(--gold-soft),transparent)}
 
-  /* ---------- Scratch ---------- */
+  /* ---------- Verse ---------- */
+  .verse{display:grid;justify-items:center;text-align:center;gap:18px}
+  .verse .cross{width:44px;color:var(--gold)}
+  .verse-text{font-size:clamp(24px,6.6vw,32px);line-height:1.3;font-style:italic;max-width:22ch;color:var(--ink)}
+  .verse-ref{font-family:var(--caps);font-size:11px;letter-spacing:.24em;color:var(--gold-deep);font-weight:600}
+  .rule{display:flex;align-items:center;gap:12px;color:var(--gold);margin-block:8px}
+  .rule i{display:block;width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .rule i:last-child{transform:scaleX(-1)}
+  .rule b{width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
+  .invite{font-size:20px;color:var(--ink-soft);max-width:32ch}
+
+  /* ---------- Save the date: the minnu ---------- */
   .save{display:grid;gap:18px;text-align:center;justify-items:center}
-  .save h2{font-size:clamp(34px,9vw,46px);line-height:1.05}
-  .save h2 em{color:var(--gold-deep)}
-  .scratch{
-    position:relative;width:min(340px,100%);aspect-ratio:1/1;max-width:100%;border-radius:50%;
-    background:var(--paper-deep);display:grid;place-items:center;margin-top:10px;
-    box-shadow:inset 0 0 0 1px rgba(184,137,74,.4), 0 18px 40px -22px rgba(143,102,48,.45);
-  }
-  .scratch .under{display:grid;gap:4px;justify-items:center;padding:24px}
-  .scratch .dow{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-deep)}
-  .scratch .day{font-size:96px;line-height:.9;font-weight:300;font-variant-numeric:tabular-nums}
-  .scratch .month{font-size:24px;font-style:italic}
-  .scratch .time{font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--ink-soft);margin-top:6px}
-  .scratch canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;cursor:grab;touch-action:none;transition:opacity .8s}
+  .save h2{font-size:clamp(32px,8.6vw,44px);line-height:1.08}
+  .save h2 .amp{font-size:1.15em}
+  .minnu{position:relative;width:280px;height:300px;margin-top:6px;filter:drop-shadow(0 20px 26px rgba(138,106,31,.32))}
+  .scratch{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,#fffaf0,var(--ivory-3));
+    clip-path:path("M140 296C90 250 6 196 6 112C6 52 50 14 96 14C118 14 132 26 140 40C148 26 162 14 184 14C230 14 274 52 274 112C274 196 190 250 140 296Z");
+    display:grid;place-items:center;padding-bottom:58px}
+  .minnu .edge{position:absolute;inset:0;pointer-events:none;overflow:visible}
+  .scratch .under{display:grid;gap:2px;justify-items:center}
+  .scratch .dow{font-family:var(--caps);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
+  .scratch .day{font-size:84px;line-height:.95;font-weight:400;color:var(--maroon);font-variant-numeric:lining-nums}
+  .scratch .month{font-size:22px;font-style:italic}
+  .scratch .time{font-family:var(--caps);font-size:11px;letter-spacing:.08em;color:var(--ink-soft);margin-top:4px;font-weight:600}
+  .scratch canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;transition:opacity .8s}
   .scratch canvas.done{opacity:0;pointer-events:none}
-  /* stardust while scratching and on reveal */
   .dust{position:fixed;left:0;top:0;z-index:60;pointer-events:none;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);
     background:radial-gradient(circle,#fff6da 0 16%,#e8bf62 32%,#b8873a 50%,rgba(184,135,58,.35) 62%,transparent 74%);
     animation:dust var(--t) cubic-bezier(.2,.7,.3,1) forwards}
@@ -154,159 +213,133 @@
     15%{opacity:1}
     100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--r));opacity:0}
   }
-  @media (prefers-reduced-motion:reduce){.dust{display:none}}
-  .hint{font-family:var(--sans);font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-soft)}
+  @media (prefers-reduced-motion:reduce){.dust,.bloom{display:none}}
+  .hint{font-family:var(--caps);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
 
   /* ---------- Countdown ---------- */
   .count{text-align:center;display:grid;gap:26px;justify-items:center}
   .clock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
-  .unit{display:grid;gap:2px;padding-block:14px;border-top:1px solid var(--gold);}
-  .unit b{font-weight:300;font-size:clamp(38px,11vw,56px);line-height:1;font-variant-numeric:tabular-nums}
-  .unit span{font-family:var(--sans);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-soft)}
-  .married{font-size:40px;font-style:italic;color:var(--gold-deep)}
+  .unit{display:grid;gap:4px;padding-block:16px 12px;border:1px solid rgba(194,154,69,.45);border-radius:999px 999px 6px 6px;background:rgba(255,252,244,.7)}
+  .unit b{font-weight:400;font-size:clamp(34px,10vw,52px);line-height:1;font-variant-numeric:tabular-nums lining-nums;color:var(--maroon)}
+  .unit span{font-family:var(--caps);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+  .married{font-family:var(--script);font-size:48px;color:var(--maroon)}
 
   /* ---------- Story ---------- */
-  .story{display:grid;gap:20px}
-  .story h2{font-size:clamp(36px,10vw,52px);line-height:1.02}
+  .story{display:grid;gap:20px;text-align:center;justify-items:center}
+  .story h2{font-size:clamp(32px,9vw,46px);line-height:1.1}
+  .story h2 .amp{display:block;font-size:1.15em;margin-top:4px}
   .story p{max-width:36ch;color:var(--ink-soft);font-size:20px}
-  .story .pull{font-style:italic;color:var(--ink);font-size:24px}
+  .story .pull{font-style:italic;color:var(--maroon);font-size:23px}
 
   /* ---------- Photo band ---------- */
-  .band{position:relative;margin-inline:-16px;padding:0 16px;min-height:clamp(380px,78vw,640px);display:grid;place-items:end center;overflow:hidden;color:var(--cream);text-align:center}
+  .band{position:relative;margin-inline:-16px;padding:0 16px;min-height:clamp(380px,78vw,640px);display:grid;place-items:end center;overflow:hidden;color:var(--ivory);text-align:center}
   .band .photo-bg{animation:none}
-  .band .photo-bg::after{background:linear-gradient(180deg,rgba(20,14,10,.05) 30%,rgba(20,14,10,.7) 100%)}
-  .band-quote{position:relative;font-size:clamp(28px,7.5vw,44px);line-height:1.12;font-weight:300;padding-block:0 clamp(36px,8vw,64px);text-shadow:0 2px 20px rgba(0,0,0,.3);max-width:18ch}
-  .band-quote em{color:var(--gold-soft)}
+  .band .photo-bg::after{background:linear-gradient(180deg,rgba(30,14,8,.05) 30%,rgba(30,14,8,.72) 100%)}
+  .band-quote{position:relative;font-size:clamp(28px,7.5vw,42px);line-height:1.15;font-weight:400;padding-block:0 clamp(36px,8vw,64px);text-shadow:0 2px 20px rgba(0,0,0,.35);max-width:18ch}
+  .band-quote em{font-family:var(--script);font-style:normal;color:var(--gold-soft);font-size:1.15em}
 
   /* ---------- Moments ---------- */
-  .moments{display:grid;gap:22px}
-  .moments h2{font-size:clamp(36px,10vw,52px);line-height:1}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .moments{display:grid;gap:22px;text-align:center;justify-items:center}
+  .moments h2{font-size:clamp(34px,9.5vw,48px);line-height:1}
+  .moments h2 .amp{font-size:1.15em}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
   .ph{
     position:relative;aspect-ratio:3/4;max-width:100%;overflow:hidden;margin:0;
-    background:linear-gradient(160deg,#efdcd0,#dcc2a3);display:grid;place-items:center;
+    background:linear-gradient(160deg,#f3e6cc,#e2cca0);display:grid;place-items:center;
+    border-radius:999px 999px 4px 4px/120px 120px 4px 4px;
+    box-shadow:0 0 0 1px rgba(194,154,69,.6),0 0 0 5px var(--ivory),0 0 0 6px rgba(194,154,69,.35);
   }
-  .ph.wide{grid-column:1/-1;aspect-ratio:4/3}
+  .ph.wide{grid-column:1/-1;aspect-ratio:4/3;border-radius:6px}
   .ph button{all:unset;position:absolute;inset:0;cursor:zoom-in}
   .ph button:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
   .ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0;transition:opacity 1s ease, transform 1.2s cubic-bezier(.2,.7,.2,1)}
   .ph img.loaded{opacity:1}
   .ph:hover img{transform:scale(1.04)}
-  .ph.has-img::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,rgba(20,14,10,.55));pointer-events:none}
-  .ph .mono{font-style:italic;font-size:44px;color:rgba(143,102,48,.5)}
-  .ph figcaption{position:absolute;left:12px;bottom:10px;z-index:1;font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(31,26,21,.55);pointer-events:none}
-  .ph.has-img figcaption{color:rgba(247,239,227,.92)}
+  .ph.has-img::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,rgba(30,14,8,.55));pointer-events:none}
+  .ph .mono{font-family:var(--script);font-size:52px;color:rgba(138,106,31,.5)}
+  .ph figcaption{position:absolute;left:0;right:0;bottom:12px;z-index:1;font-family:var(--caps);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(42,29,20,.55);pointer-events:none;font-weight:600}
+  .ph.has-img figcaption{color:rgba(250,245,234,.95)}
 
   /* ---------- Lightbox ---------- */
-  .lightbox{position:fixed;inset:0;z-index:60;background:rgba(15,11,8,.94);display:grid;place-items:center;padding:24px 16px;cursor:zoom-out}
+  .lightbox{position:fixed;inset:0;z-index:60;background:rgba(30,10,12,.95);display:grid;place-items:center;padding:24px 16px;cursor:zoom-out}
   .lightbox img{max-width:100%;max-height:86vh;max-height:86svh;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-  .lightbox p{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));text-align:center;font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(247,239,227,.75)}
-  .lb-close{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(247,239,227,.4);background:transparent;color:var(--cream);font-size:22px;cursor:pointer}
+  .lightbox p{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));text-align:center;font-family:var(--caps);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(250,245,234,.75)}
+  .lb-close{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(250,245,234,.4);background:transparent;color:var(--ivory);font-size:22px;cursor:pointer}
 
-  /* ---------- Events ---------- */
-  .events{background:var(--night);color:var(--cream);margin-inline:-16px;padding-inline:16px}
-  .events .wrap{display:grid;gap:22px}
-  .events .head{text-align:center;display:grid;gap:12px;justify-items:center;margin-bottom:10px}
+  /* ---------- Events: manthrakodi maroon, arched church-window cards ---------- */
+  .events{background:radial-gradient(ellipse at 50% 0%,#86242f,var(--maroon) 45%,var(--maroon-deep));color:var(--ivory);margin-inline:-16px;padding-inline:16px;padding-block:0}
+  .events > .kasavu{margin-inline:-16px}
+  .events .wrap{display:grid;gap:26px;padding-block:clamp(56px,13vw,84px)}
+  .events .head{text-align:center;display:grid;gap:12px;justify-items:center;margin-bottom:6px}
   .events .eyebrow{color:var(--gold-soft)}
-  .events h2{font-size:clamp(38px,11vw,56px);line-height:1}
-  .events .star{color:var(--gold-soft)}
-  .event{border:1px solid rgba(226,201,156,.35);padding:28px 22px;display:grid;gap:14px;position:relative}
-  .event::before{content:"";position:absolute;inset:5px;border:1px solid rgba(226,201,156,.12);pointer-events:none}
-  .event.main{border-color:var(--gold-soft);background:linear-gradient(180deg,rgba(226,201,156,.06),transparent)}
-  .event .kicker{font-family:var(--sans);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-soft)}
-  .event h3{margin:0;font-weight:300;font-size:clamp(34px,9vw,44px);line-height:1}
-  .event .sub{font-style:italic;color:rgba(247,239,227,.72);font-size:19px;margin-top:-6px}
-  .facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:4px 0 0;font-size:19px}
-  .facts dt{font-family:var(--sans);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(247,239,227,.55);padding-top:6px}
+  .events h2{font-size:clamp(34px,9.5vw,50px);line-height:1.1}
+  .events h2 .amp{display:block;color:var(--gold-soft);font-size:1.12em}
+  .events .head .cross{width:30px;color:var(--gold-soft)}
+  .event{position:relative;display:grid;gap:14px;justify-items:center;text-align:center;color:var(--ink);
+    padding:74px 24px 30px;background:linear-gradient(180deg,#fffaf0,var(--ivory-2));
+    border-radius:999px 999px 8px 8px/150px 150px 8px 8px;box-shadow:0 30px 50px -30px rgba(0,0,0,.6)}
+  .event::before{content:"";position:absolute;inset:7px;border-radius:999px 999px 4px 4px/143px 143px 4px 4px;border:1px solid rgba(194,154,69,.7);pointer-events:none}
+  .event::after{content:"";position:absolute;inset:11px;border-radius:999px 999px 2px 2px/139px 139px 2px 2px;border:1px solid rgba(194,154,69,.3);pointer-events:none}
+  .event .cross{width:26px;color:var(--gold);position:absolute;top:30px;left:50%;transform:translateX(-50%)}
+  .event .kicker{font-family:var(--caps);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
+  .event h3{margin:0;font-family:var(--caps);font-weight:500;font-size:clamp(24px,6.6vw,32px);line-height:1.15;color:var(--maroon)}
+  .event .sub{font-style:italic;color:var(--ink-soft);font-size:19px;margin-top:-6px}
+  .facts{display:grid;gap:12px;margin:6px 0 0;font-size:19px;width:100%}
+  .facts div{display:grid;gap:2px;padding-top:12px;border-top:1px solid rgba(194,154,69,.35)}
+  .facts dt{font-family:var(--caps);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
   .facts dd{margin:0}
-  .facts-label{font-family:var(--sans);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(247,239,227,.55)}
-  .facts .tba{font-style:italic;color:rgba(247,239,227,.6)}
-  .swatches{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-  .swatch{display:flex;gap:8px;align-items:center;font-family:var(--sans);font-size:12px;color:rgba(247,239,227,.8)}
-  .swatch i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(247,239,227,.4)}
-  .notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:18px;color:rgba(247,239,227,.85)}
-  .notes.soon{list-style:none;padding:0;font-style:italic;color:rgba(247,239,227,.55)}
-  .event .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
-  .btn.ghost{border-color:rgba(226,201,156,.4);color:rgba(247,239,227,.85)}
+  .facts-label{font-family:var(--caps);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
+  .facts .tba{font-style:italic;color:var(--ink-soft)}
+  .swatches{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+  .swatch{display:flex;gap:8px;align-items:center;font-size:16px;color:var(--ink-soft)}
+  .swatch i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(42,29,20,.25)}
+  .notes{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:18px;color:var(--ink-soft)}
+  .notes.soon{font-style:italic}
+  .event .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
   .btn{
-    display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:12px;letter-spacing:.22em;
-    text-transform:uppercase;text-decoration:none;padding:13px 22px;border:1px solid var(--gold-soft);color:var(--cream);background:transparent;cursor:pointer
+    display:inline-flex;align-items:center;gap:8px;font-family:var(--caps);font-size:11px;letter-spacing:.18em;font-weight:600;
+    text-transform:uppercase;text-decoration:none;padding:13px 20px;border:1px solid var(--maroon);color:var(--ivory);background:var(--maroon);cursor:pointer;border-radius:2px
   }
-  .btn:hover{background:rgba(226,201,156,.12)}
-  .btn:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+  .btn:hover{background:#86242f}
+  .btn.ghost{background:transparent;color:var(--maroon)}
+  .btn.ghost:hover{background:rgba(110,26,38,.07)}
+  .btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
   /* ---------- Closing ---------- */
-  .finale{display:grid;justify-items:center;text-align:center;gap:26px;padding-block:28px 104px}
-  .fin-orn{display:flex;align-items:center;gap:14px;color:var(--gold)}
-  .fin-orn i{display:block;width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
-  .fin-orn i:last-child{transform:scaleX(-1)}
-  .fin-orn svg{width:26px;height:26px;fill:currentColor}
-  .finale h2{font-size:clamp(28px,7.5vw,38px);line-height:1.1;margin:0}
+  .finale{display:grid;justify-items:center;text-align:center;gap:26px;padding-block:64px 104px}
+  .fin-orn{color:var(--gold)}
+  .fin-orn .cross{width:40px}
+  .finale h2{font-size:clamp(28px,7.5vw,38px);line-height:1.15;margin:0}
+  .finale h2 .amp{display:block;font-size:1.2em}
   .fin-arch{position:relative;max-width:26rem;padding:70px 30px 36px;border-radius:50% 50% 8px 8px/150px 150px 8px 8px;
-    background:linear-gradient(180deg,#fffaf2,#fbf3e7);box-shadow:0 30px 60px -40px rgba(143,102,48,.55);display:grid;gap:16px}
-  .fin-arch::before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(184,137,74,.55);pointer-events:none}
-  .fin-arch::after{content:"";position:absolute;inset:8px;border-radius:50% 50% 4px 4px/142px 142px 4px 4px;border:1px solid rgba(184,137,74,.28);pointer-events:none}
-  .fin-arch p{margin:0;font-family:var(--serif);font-size:clamp(17px,4.5vw,19px);line-height:1.6;color:var(--ink-soft)}
+    background:linear-gradient(180deg,#fffaf2,#fbf3e7);box-shadow:0 30px 60px -40px rgba(138,106,31,.55);display:grid;gap:16px}
+  .fin-arch::before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(194,154,69,.6);pointer-events:none}
+  .fin-arch::after{content:"";position:absolute;inset:8px;border-radius:50% 50% 4px 4px/142px 142px 4px 4px;border:1px solid rgba(194,154,69,.3);pointer-events:none}
+  .fin-arch p{margin:0;font-size:clamp(17px,4.5vw,19px);line-height:1.6;color:var(--ink-soft)}
   .fin-arch p+p{font-style:italic;color:var(--ink)}
   .fin-close{display:grid;justify-items:center;gap:6px;margin-top:10px}
-  .fin-love{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--gold-deep)}
-  .fin-wait{margin:0;font-family:var(--serif);font-size:clamp(18px,4.8vw,21px);color:var(--ink-soft)}
-  .fin-sign{font-family:var(--serif);font-weight:400;font-size:clamp(24px,6.5vw,30px);line-height:1.2;margin-top:8px;color:var(--ink)}
-  .fin-sign .amp{font-size:.85em;margin:0 .1em}
-  .fin-date{font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--gold-deep)}
-  .finale .share{border-color:var(--ink);color:var(--ink);margin-top:14px}
-  .finale .share:hover{background:var(--paper-deep)}
-  /* ---------- RSVP ---------- */
-  .rsvp{display:grid;gap:18px}
-  .rsvp h2{font-size:clamp(36px,10vw,52px);line-height:1}
-  .rsvp > p{color:var(--ink-soft);max-width:34ch}
-  .rsvp form{display:grid;gap:18px;padding:26px 20px;border:1px solid rgba(184,137,74,.45);background:#fcf7f0;box-shadow:0 24px 50px -34px rgba(143,102,48,.5)}
-  .field{display:grid;gap:8px}
-  .field > label,.field > legend{font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);padding:0}
-  fieldset.field{border:0;margin:0;padding:0}
-  .rsvp input[type=text],.rsvp textarea{
-    font:inherit;font-size:19px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(31,26,21,.3);padding:6px 2px;width:100%
-  }
-  .rsvp textarea{resize:vertical;min-height:52px}
-  .rsvp input:focus-visible,.rsvp textarea:focus-visible{outline:none;border-bottom-color:var(--gold)}
-  .checks{display:grid;gap:8px}
-  .check{display:flex;gap:12px;align-items:center;font-size:19px;cursor:pointer}
-  .check input{width:20px;height:20px;accent-color:var(--gold-deep);flex:none}
-  .check small{font-family:var(--sans);font-size:12px;color:var(--ink-soft)}
-  .stepper{display:flex;align-items:center;gap:0;border:1px solid rgba(31,26,21,.3);width:max-content}
-  .stepper button{width:46px;height:46px;border:0;background:transparent;font-size:22px;cursor:pointer;color:var(--ink)}
-  .stepper button:hover{background:var(--paper-deep)}
-  .stepper output{min-width:54px;text-align:center;font-size:26px;font-variant-numeric:tabular-nums}
-  .rsvp .send{justify-self:start;border-color:var(--ink);color:var(--paper);background:var(--ink)}
-  .rsvp .send:hover{background:#3a3129}
-  .rsvp .status{font-family:var(--sans);font-size:13px;color:var(--gold-deep);min-height:1.4em}
-  .err{font-family:var(--sans);font-size:12px;color:#9b3a2a}
-
-  /* ---------- Footer ---------- */
-  .share-status{font-family:var(--sans);font-size:13px;color:var(--gold-deep);min-height:1.4em}
+  .fin-love{font-style:italic;font-size:18px;color:var(--gold-deep)}
+  .fin-wait{margin:0;font-size:clamp(18px,4.8vw,21px);color:var(--ink-soft)}
+  .fin-sign{font-family:var(--script);font-size:clamp(36px,10vw,48px);line-height:1.2;margin-top:6px;color:var(--ink)}
+  .fin-sign .amp{font-size:1.05em;margin:0 .1em}
+  .fin-date{font-family:var(--caps);font-size:11px;letter-spacing:.28em;color:var(--gold-deep);font-weight:600}
+  .finale .share{margin-top:14px}
+  .share-status{font-family:var(--serif);font-size:16px;color:var(--gold-deep);min-height:1.4em}
 
   /* ---------- Small phones ---------- */
   @media (max-width:380px){
     body{font-size:18px}
-    .scratch .day{font-size:78px}
-    .event{padding:24px 18px}
-    .facts{font-size:18px;gap:6px 12px}
-    .rsvp form{padding:22px 16px}
-    .check{font-size:18px}
-    .unit span{letter-spacing:.14em;font-size:9px}
-    .btn{letter-spacing:.16em;padding:13px 18px}
+    .event{padding:70px 18px 26px}
+    .facts{font-size:18px}
+    .unit span{letter-spacing:.1em;font-size:8px}
+    .btn{letter-spacing:.12em;padding:13px 16px}
   }
-  /* ---------- Tablets and laptops ---------- */
   @media (min-width:760px){
     .wrap{max-width:620px}
     .hero-inner{max-width:620px}
-    .hero-inner,.story,.moments,.rsvp{text-align:center;justify-items:center}
-    .scroll-cue{justify-content:center}
-    .rsvp form{text-align:left;width:100%}
-    .grid{gap:14px}
+    .grid{gap:16px}
   }
 
-  /* entrances: the hero rises on open; later sections fade in as you reach them */
   .rise{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
   .rise.d1{animation-delay:.15s}.rise.d2{animation-delay:.3s}.rise.d3{animation-delay:.45s}
   @keyframes rise{from{opacity:.001;transform:translateY(18px)}}
@@ -321,14 +354,46 @@
 </head>
 <body>
 
+<!-- The Mar Thoma cross: budded arms rising from a lotus -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sleeva" viewBox="0 0 100 130">
+    <rect x="46.5" y="16" width="7" height="80" rx="1.5"/>
+    <rect x="16" y="43.5" width="68" height="7" rx="1.5"/>
+    <circle cx="50" cy="10" r="5.5"/><circle cx="43.5" cy="16" r="4"/><circle cx="56.5" cy="16" r="4"/>
+    <circle cx="10" cy="47" r="5.5"/><circle cx="16" cy="40.5" r="4"/><circle cx="16" cy="53.5" r="4"/>
+    <circle cx="90" cy="47" r="5.5"/><circle cx="84" cy="40.5" r="4"/><circle cx="84" cy="53.5" r="4"/>
+    <circle cx="50" cy="47" r="7"/>
+    <g>
+      <path d="M50 118C43 110 44 100 50 93C56 100 57 110 50 118Z"/>
+      <path d="M50 118C43 110 44 100 50 93C56 100 57 110 50 118Z" transform="rotate(-34 50 118)"/>
+      <path d="M50 118C43 110 44 100 50 93C56 100 57 110 50 118Z" transform="rotate(34 50 118)"/>
+      <path d="M50 118C43 110 44 100 50 93C56 100 57 110 50 118Z" transform="rotate(-66 50 118)"/>
+      <path d="M50 118C43 110 44 100 50 93C56 100 57 110 50 118Z" transform="rotate(66 50 118)"/>
+    </g>
+    <rect x="30" y="120" width="40" height="3" rx="1.5"/>
+    <rect x="38" y="125.5" width="24" height="2.5" rx="1.25"/>
+  </symbol>
+</svg>
+
 <div class="cover" id="cover" role="dialog" aria-label="Wedding invitation cover">
-  <div class="photo-bg" id="coverBg" hidden></div>
+  <div class="kasavu"></div>
   <div class="cover-card">
-    <span class="eyebrow">You are invited</span>
+    <svg class="cross" viewBox="0 0 100 130" aria-hidden="true"><use href="#sleeva"/></svg>
+    <span class="eyebrow">With the blessings of God Almighty</span>
+    <button class="doorway" id="openBtn" aria-label="Open the doors to your invitation">
+      <span class="clip">
+        <span class="inside" id="coverBg"></span>
+        <span class="glow"></span>
+        <span class="door l"><i></i></span>
+        <span class="door r"><i></i></span>
+        <svg class="medal cross" viewBox="0 0 100 130" aria-hidden="true"><use href="#sleeva"/></svg>
+      </span>
+    </button>
     <h1>Paul<span class="amp">&amp;</span>Chithira</h1>
-    <button class="seal" id="openBtn" aria-label="Open the invitation">P&amp;C</button>
-    <small>Tap the seal to open</small>
+    <span class="ml" lang="ml">പോൾ &amp; ചിത്തിര</span>
+    <small>Tap the doors to open</small>
   </div>
+  <div class="kasavu flip"></div>
 </div>
 
 <button class="music" id="musicBtn" aria-pressed="false" aria-label="Toggle music" hidden>♫</button>
@@ -347,26 +412,38 @@
     <div class="hero-inner">
       <span class="eyebrow rise">Together with their families</span>
       <h1 class="rise d1">Paul<br><span class="amp">&amp;</span>Chithira</h1>
+      <span class="ml rise d1" lang="ml">പോൾ &amp; ചിത്തിര</span>
       <p class="lede rise d2">With hearts full of joy, we invite you to celebrate the beginning of our forever.</p>
       <span class="date-line rise d3" id="heroDate"></span>
-      <span class="scroll-cue rise d3">Scroll to discover</span>
+      <span class="scroll-cue rise d3">Scroll</span>
     </div>
   </section>
 
   <div class="wrap">
+    <section class="verse">
+      <svg class="cross" viewBox="0 0 100 130" aria-hidden="true"><use href="#sleeva"/></svg>
+      <p class="verse-text">“What therefore God hath joined together, let not man put asunder.”</p>
+      <span class="verse-ref">St. Mark 10 : 9</span>
+      <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
+      <p class="invite">With the blessings of God Almighty and the love of our families, we joyfully invite you and your family to share in our engagement and Holy Matrimony.</p>
+    </section>
+
     <section class="save">
       <span class="eyebrow">Save the date</span>
-      <h2>Something beautiful<br><em>is waiting underneath.</em></h2>
-      <div class="scratch" id="scratch">
-        <div class="under">
-          <span class="dow" id="sDow"></span>
-          <span class="day" id="sDay"></span>
-          <span class="month" id="sMonth"></span>
-          <span class="time" id="sTime"></span>
+      <h2>A little gold minnu <span class="amp">holds our day</span></h2>
+      <div class="minnu">
+        <div class="scratch" id="scratch">
+          <div class="under">
+            <span class="dow" id="sDow"></span>
+            <span class="day" id="sDay"></span>
+            <span class="month" id="sMonth"></span>
+            <span class="time" id="sTime"></span>
+          </div>
+          <canvas id="scratchCanvas" aria-label="Scratch to reveal the date"></canvas>
         </div>
-        <canvas id="scratchCanvas" aria-label="Scratch to reveal the date"></canvas>
+        <svg class="edge" viewBox="0 0 280 300" aria-hidden="true"><path d="M140 296C90 250 6 196 6 112C6 52 50 14 96 14C118 14 132 26 140 40C148 26 162 14 184 14C230 14 274 52 274 112C274 196 190 250 140 296Z" fill="none" stroke="#a37c2c" stroke-width="3"/><path d="M140 284C96 242 16 192 16 113C16 58 56 24 97 24C117 24 131 36 140 52C149 36 163 24 183 24C224 24 264 58 264 113C264 192 184 242 140 284Z" fill="none" stroke="#e6cf95" stroke-width="1.2" opacity=".8"/><circle cx="140" cy="8" r="6" fill="none" stroke="#a37c2c" stroke-width="3"/></svg>
       </div>
-      <span class="hint" id="scratchHint">Scratch to reveal</span>
+      <span class="hint" id="scratchHint">Scratch the minnu to reveal</span>
     </section>
 
     <section class="count">
@@ -374,10 +451,10 @@
       <div class="clock" id="clock">
         <div class="unit"><b id="cD">00</b><span>Days</span></div>
         <div class="unit"><b id="cH">00</b><span>Hours</span></div>
-        <div class="unit"><b id="cM">00</b><span>Minutes</span></div>
-        <div class="unit"><b id="cS">00</b><span>Seconds</span></div>
+        <div class="unit"><b id="cM">00</b><span>Mins</span></div>
+        <div class="unit"><b id="cS">00</b><span>Secs</span></div>
       </div>
-      <p class="married" id="married" hidden>♥ Just married</p>
+      <p class="married" id="married" hidden>Just married</p>
     </section>
 
     <section class="story">
@@ -396,25 +473,27 @@
   <div class="wrap">
     <section class="moments">
       <span class="eyebrow">Our little moments</span>
-      <h2>Us, <span class="amp">always.</span></h2>
+      <h2>Us, <span class="amp">always</span></h2>
       <div class="grid" id="photoGrid"></div>
     </section>
   </div>
 
   <section class="events" id="events">
+    <div class="kasavu"></div>
     <div class="wrap">
       <div class="head">
+        <svg class="cross" viewBox="0 0 100 130" aria-hidden="true"><use href="#sleeva"/></svg>
         <span class="eyebrow">The celebrations</span>
         <h2 id="eventsTitle">Two days, <span class="amp">one forever</span></h2>
-        <span class="star">✦</span>
       </div>
-      <div id="eventList" style="display:grid;gap:22px"></div>
+      <div id="eventList" style="display:grid;gap:30px"></div>
     </div>
+    <div class="kasavu flip"></div>
   </section>
 
   <div class="wrap">
     <section class="finale" id="bless">
-      <div class="fin-orn" aria-hidden="true"><i></i><svg viewBox="0 0 40 40"><path d="M20 3c2.2 6.6 6.4 10.8 13 13-6.6 2.2-10.8 6.4-13 13-2.2-6.6-6.4-10.8-13-13 6.6-2.2 10.8-6.4 13-13z"/><circle cx="20" cy="36.5" r="1.6"/></svg><i></i></div>
+      <div class="fin-orn" aria-hidden="true"><svg class="cross" viewBox="0 0 100 130"><use href="#sleeva"/></svg></div>
       <h2>Bless us with <span class="amp">your presence</span></h2>
       <div class="fin-arch">
         <p>Your love and blessings have carried us to this moment. As we begin our life together, nothing would mean more than having you beside us.</p>
@@ -537,13 +616,14 @@
       ? `<ul class="notes">${e.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>`
       : `<ul class="notes soon"><li>Dress code and guest notes coming soon.</li></ul>`;
     return `<article class="event${e.main ? " main" : ""}">
+      <svg class="cross" viewBox="0 0 100 130" aria-hidden="true"><use href="#sleeva"/></svg>
       <span class="kicker">${fmt(d, { weekday: "long" })}</span>
       <h3>${esc(e.name)}</h3>
       <p class="sub">${esc(e.sub)}</p>
       <dl class="facts">
-        <dt>Date</dt><dd>${fmt(d, { day: "numeric", month: "long", year: "numeric" })}</dd>
-        <dt>Time</dt><dd class="${e.timeText ? "" : "tba"}">${esc(e.timeText || "To be announced")}</dd>
-        <dt>Venue</dt><dd>${esc(e.venue)}</dd>
+        <div><dt>Date</dt><dd>${fmt(d, { day: "numeric", month: "long", year: "numeric" })}</dd></div>
+        <div><dt>Time</dt><dd class="${e.timeText ? "" : "tba"}">${esc(e.timeText || "To be announced")}</dd></div>
+        <div><dt>Venue</dt><dd>${esc(e.venue)}</dd></div>
       </dl>
       ${colours}
       ${notes}
@@ -570,7 +650,6 @@
   probe(PHOTOS.cover).then(ok => {
     if (!ok) return;
     setBg(document.getElementById("coverBg"), PHOTOS.cover, PHOTOS.coverPos);
-    document.getElementById("cover").classList.add("has-photo");
   });
   probe(PHOTOS.hero).then(ok => {
     if (!ok) return;
@@ -630,7 +709,7 @@
       if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("wait"); io.observe(el); }
     });
   }
-  watchReveals(document.querySelectorAll(".save, .count, .story, .band-quote, .moments h2, .event, .fin-arch, .fin-close"));
+  watchReveals(document.querySelectorAll(".verse, .save, .count, .story, .band-quote, .moments h2, .event, .fin-arch, .fin-close"));
 
 
   /* ----- Share (only once the card is online, so guests share a real link) ----- */
@@ -668,33 +747,45 @@
   }
   tick(); setInterval(tick, 1000);
 
-  /* ----- Scratch card ----- */
+  /* ----- Save the date: scratch the gold minnu ----- */
   (function(){
+    const HEART = "M140 296C90 250 6 196 6 112C6 52 50 14 96 14C118 14 132 26 140 40C148 26 162 14 184 14C230 14 274 52 274 112C274 196 190 250 140 296Z";
     const cv = document.getElementById("scratchCanvas");
     const ctx = cv.getContext("2d");
-    let revealed = false, drawing = false, strokes = 0;
+    let revealed = false, drawing = false, strokes = 0, inside = [];
     function paint(){
       const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
       if (!r.width) return;
       cv.width = r.width * dpr; cv.height = r.height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const g = ctx.createLinearGradient(0, 0, r.width, r.height);
-      g.addColorStop(0, "#cfa868"); g.addColorStop(.5, "#ecd7a8"); g.addColorStop(1, "#ab7f3e");
       ctx.globalCompositeOperation = "source-over";
+      ctx.clearRect(0, 0, r.width, r.height);
+      ctx.save();
+      ctx.clip(new Path2D(HEART));
+      const g = ctx.createLinearGradient(0, 0, r.width, r.height);
+      g.addColorStop(0, "#d9b46a"); g.addColorStop(.45, "#f3e0ad"); g.addColorStop(.7, "#c99a48"); g.addColorStop(1, "#9c7230");
       ctx.fillStyle = g; ctx.fillRect(0, 0, r.width, r.height);
-      // fine foil speckle
       for (let i = 0; i < 900; i++){
         ctx.fillStyle = `rgba(255,255,255,${Math.random()*.25})`;
         ctx.fillRect(Math.random()*r.width, Math.random()*r.height, 1.2, 1.2);
       }
-      ctx.fillStyle = "rgba(60,40,15,.55)";
-      ctx.font = "italic 300 34px 'Cormorant Garamond', serif";
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText("P & C", r.width/2, r.height/2);
+      // the 21 beads of the minnu cross
+      const bead = (x, y) => {
+        const bg = ctx.createRadialGradient(x - 1.2, y - 1.2, .4, x, y, 4);
+        bg.addColorStop(0, "#fff4cf"); bg.addColorStop(.5, "#d6a957"); bg.addColorStop(1, "#7d5618");
+        ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(x, y, 3.8, 0, Math.PI * 2); ctx.fill();
+      };
+      const cx = 140, cy = 128;
+      for (let k = -5; k <= 5; k++) bead(cx, cy + k * 10);
+      for (let j = 1; j <= 5; j++){ bead(cx - j * 10, cy - 20); bead(cx + j * 10, cy - 20); }
+      ctx.restore();
+      // remember which pixels are gold so the reveal counts only the minnu
+      const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+      inside = [];
+      for (let i = 3; i < d.length; i += 64) if (d[i] > 200) inside.push(i);
     }
-    document.fonts ? document.fonts.ready.then(paint) : paint();
+    document.fonts ? document.fonts.ready.then(() => { if (!revealed) paint(); }) : 0;
     paint();
-    // a pinch of stardust: a few gold specks and tiny stars drifting from (x, y)
     function dust(x, y, n, spread){
       for (let i = 0; i < n; i++){
         const d = document.createElement("span"), a = Math.random() * Math.PI * 2, dist = spread * (.35 + Math.random() * .65);
@@ -720,16 +811,16 @@
       if (++strokes % 12 === 0) check();
     }
     function check(){
-      if (revealed) return;
+      if (revealed || !inside.length) return;
       const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
-      let clear = 0, total = 0;
-      for (let i = 3; i < d.length; i += 64){ total++; if (d[i] < 40) clear++; }
-      if (clear / total > .45) reveal();
+      let clear = 0;
+      for (const i of inside) if (d[i] < 40) clear++;
+      if (clear / inside.length > .5) reveal();
     }
     function reveal(){
       revealed = true; cv.classList.add("done");
       const b = cv.getBoundingClientRect();
-      dust(b.left + b.width / 2, b.top + b.height / 2, 34, b.width * .62);
+      dust(b.left + b.width / 2, b.top + b.height * .42, 34, b.width * .62);
       document.getElementById("scratchHint").textContent = "See you there ♡";
       chime();
     }
@@ -740,13 +831,17 @@
     cv.tabIndex = 0;
   })();
 
-  /* ----- Music box (synthesised, starts on open) ----- */
+  /* ----- Sound: church bells on opening, then a gentle music box ----- */
   let ac = null, master = null, playing = false, loopTimer = null;
   const NOTES = [ // gentle waltz in G major: [semitones from G4, beats]
     [0,1],[4,1],[7,1],[12,2],[11,1],[9,1],[7,2],[4,1],[5,1],[7,1],[9,2],[7,1],[4,1],[2,3],
     [0,1],[4,1],[7,1],[12,2],[14,1],[12,1],[11,2],[9,1],[7,1],[4,1],[5,2],[2,1],[0,3]
   ];
   const BEAT = .42, G4 = 392;
+  function audio(){
+    if (!ac){ ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = .6; master.connect(ac.destination); }
+    ac.resume();
+  }
   function note(freq, t, dur, vol){
     const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain();
     o.type = "sine"; o2.type = "triangle";
@@ -757,6 +852,20 @@
     const g2 = ac.createGain(); g2.gain.value = .18;
     o.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
     o.start(t); o2.start(t); o.stop(t + dur + 1.3); o2.stop(t + dur + 1.3);
+  }
+  // a church bell: a hum, the strike note and its bright, out-of-tune partials, each fading at its own pace
+  function bell(base, t, vol){
+    [[.5,.5,4.5],[1,1,3.6],[1.19,.45,2.6],[1.5,.32,2.2],[2,.38,1.8],[2.52,.2,1.3],[3.01,.14,1]].forEach(([m, a, len]) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine"; o.frequency.value = base * m;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(vol * a, t + .006);
+      g.gain.exponentialRampToValueAtTime(.0001, t + len);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + len + .1);
+    });
+  }
+  function ringBells(){
+    try { const t = ac.currentTime + .05; bell(330, t, .22); bell(294, t + .9, .2); bell(330, t + 1.8, .2); } catch (e) {}
   }
   function playLoop(){
     if (!playing) return;
@@ -770,28 +879,49 @@
     loopTimer = setTimeout(playLoop, (total + 1.2) * 1000);
   }
   function startMusic(){
-    try{
-      if (!ac){ ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = .6; master.connect(ac.destination); }
-      ac.resume(); playing = true; playLoop();
-      musicBtn.setAttribute("aria-pressed", "true");
-    }catch(e){}
+    try{ audio(); playing = true; playLoop(); musicBtn.setAttribute("aria-pressed", "true"); }catch(e){}
   }
   function stopMusic(){ playing = false; clearTimeout(loopTimer); if (master){ master.gain.setTargetAtTime(0, ac.currentTime, .2); setTimeout(()=>{ if(!playing) master.gain.value=.6; }, 800);} musicBtn.setAttribute("aria-pressed", "false"); }
   function chime(){ if (!ac || !playing) return; [0,4,7,12].forEach((st,i)=>note(G4*2*Math.pow(2,st/12), ac.currentTime + i*.08, .3, .1)); }
 
   const musicBtn = document.getElementById("musicBtn");
-  musicBtn.addEventListener("click", () => playing ? stopMusic() : startMusic());
+  let musicWanted = true;
+  musicBtn.addEventListener("click", () => { musicWanted = !playing; playing ? stopMusic() : startMusic(); });
 
+  /* ----- Jasmine falling as the doors open ----- */
+  function jasmine(n){
+    for (let i = 0; i < n; i++){
+      const b = document.createElement("span");
+      b.className = "bloom" + (Math.random() < .3 ? " bud" : "");
+      b.style.setProperty("--x", (Math.random() * 100).toFixed(1) + "vw");
+      b.style.setProperty("--s", (12 + Math.random() * 12).toFixed(0) + "px");
+      b.style.setProperty("--sway", ((Math.random() - .5) * 120).toFixed(0) + "px");
+      b.style.setProperty("--r", ((Math.random() - .5) * 720).toFixed(0) + "deg");
+      b.style.setProperty("--t", (4.2 + Math.random() * 3.2).toFixed(2) + "s");
+      b.style.setProperty("--d", (Math.random() * 2.2).toFixed(2) + "s");
+      document.body.appendChild(b);
+      b.addEventListener("animationend", () => b.remove());
+    }
+  }
+
+  /* ----- Opening the doors ----- */
   const cover = document.getElementById("cover");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.body.classList.add("locked");
   document.getElementById("openBtn").addEventListener("click", () => {
-    cover.classList.add("gone");
-    document.body.classList.remove("locked");
-    musicBtn.hidden = false;
-    startMusic();
-    const hb = document.getElementById("heroBg");
-    hb.style.animation = "none"; hb.offsetHeight; hb.style.animation = "";
-    document.querySelectorAll(".hero .rise").forEach(el => { el.style.animation = "none"; el.offsetHeight; el.style.animation = ""; });
+    if (cover.classList.contains("opening")) return;
+    cover.classList.add("opening");
+    try { audio(); ringBells(); } catch (e) {}
+    musicBtn.hidden = false; musicBtn.setAttribute("aria-pressed", "true");
+    jasmine(44);
+    setTimeout(() => {
+      cover.classList.add("gone");
+      document.body.classList.remove("locked");
+      const hb = document.getElementById("heroBg");
+      hb.style.animation = "none"; hb.offsetHeight; hb.style.animation = "";
+      document.querySelectorAll(".hero .rise").forEach(el => { el.style.animation = "none"; el.offsetHeight; el.style.animation = ""; });
+    }, calm ? 200 : 2300);
+    setTimeout(() => { if (musicWanted && !playing) startMusic(); }, calm ? 300 : 2900);
   });
 </script>
 </body>
