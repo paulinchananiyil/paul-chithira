@@ -363,9 +363,6 @@
   .fin-wait{margin:0;font-size:clamp(18px,4.8vw,21px);color:var(--ink-soft)}
   .fin-sign{font-family:var(--script);font-size:clamp(36px,10vw,48px);line-height:1.2;margin-top:6px;color:var(--ink)}
   .fin-sign .amp{font-size:1.05em;margin:0 .1em}
-  .fin-date{font-family:var(--caps);font-size:11px;letter-spacing:.28em;color:var(--gold-deep);font-weight:600}
-  .finale .share{margin-top:14px}
-  .share-status{font-family:var(--serif);font-size:16px;color:var(--gold-deep);min-height:1.4em}
 
   /* ---------- Small phones ---------- */
   @media (max-width:380px){
@@ -543,10 +540,7 @@
         <span class="fin-love">With love &amp; gratitude,</span>
         <p class="fin-wait">We cannot wait to celebrate with you</p>
         <span class="fin-sign">Paul <span class="amp">&amp;</span> Chithira</span>
-        <span class="fin-date" id="finDate"></span>
       </div>
-      <button type="button" class="btn share" id="shareBtn" hidden>Share the invitation</button>
-      <span class="share-status" id="shareStatus" role="status"></span>
     </section>
   </div>
   <div class="kasavu flip"></div>
@@ -615,10 +609,7 @@
   const wedding = EVENTS.find(e => e.main) || EVENTS[EVENTS.length - 1];
   const when = at(wedding);
 
-  // Hero + scratch card show the wedding day
-  const days = [...new Set(EVENTS.map(e => fmt(at(e), { day: "2-digit" })))];
-  document.getElementById("finDate").textContent =
-    days.join(" · ") + "  " + fmt(when, { month: "long", year: "numeric" }).toUpperCase();
+  // The scratch card shows the wedding day
   document.getElementById("sDow").textContent = fmt(when, { weekday: "long" });
   document.getElementById("sDay").textContent = fmt(when, { day: "numeric" });
   document.getElementById("sMonth").textContent = fmt(when, { month: "long", year: "numeric" });
@@ -759,24 +750,6 @@
   }
   watchReveals(document.querySelectorAll(".verse, .save, .count, .story, .band-quote, .moments h2, .event, .fin-arch, .fin-close"));
 
-
-  /* ----- Share (only once the card is online, so guests share a real link) ----- */
-  (function(){
-    if (location.protocol === "file:") return;
-    const btn = document.getElementById("shareBtn"), status = document.getElementById("shareStatus");
-    btn.hidden = false;
-    btn.addEventListener("click", async () => {
-      const data = { title: "Paul & Chithira", text: "You're invited to Paul & Chithira's wedding ♡", url: location.href };
-      try {
-        if (navigator.share) { await navigator.share(data); return; }
-        await navigator.clipboard.writeText(location.href);
-        status.textContent = "Link copied. Paste it into WhatsApp to share.";
-      } catch (err) {
-        if (err && err.name === "AbortError") return;
-        status.textContent = "Copy this link to share: " + location.href;
-      }
-    });
-  })();
 
   /* ----- Countdown ----- */
   const pad = n => String(n).padStart(2, "0");
