@@ -935,12 +935,13 @@
     t.onerror = () => { ytFailed = true; }; document.head.appendChild(t); })();
   function songPlay(fadeIn){
     if (!ytReady){ wantSong = true; return; }
-    clearInterval(fadeTimer);
+    clearTimeout(fadeTimer);
     if (fadeIn){
-      let v = 0; yt.setVolume(0);
-      setTimeout(() => { fadeTimer = setInterval(() => { v = Math.min(80, v + 4); yt.setVolume(v); if (v >= 80) clearInterval(fadeTimer); }, 120); }, 1800);
-    } else yt.setVolume(80);
-    yt.playVideo();
+      // start silently inside the tap (so phones allow sound), then, as the invitation appears,
+      // rewind to the very first note and bring the volume up
+      yt.setVolume(0); yt.playVideo();
+      fadeTimer = setTimeout(() => { yt.seekTo(0, true); yt.setVolume(80); }, 2600);
+    } else { yt.setVolume(80); yt.playVideo(); }
   }
   function startMusic(fadeIn){ musicWanted = true; if (!ytFailed) songPlay(fadeIn); else boxStart(); }
   function stopMusic(){ musicWanted = false; wantSong = false; if (ytReady) yt.pauseVideo(); boxStop(); }
