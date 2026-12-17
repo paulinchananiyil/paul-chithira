@@ -87,8 +87,12 @@
   .cover-card .eyebrow{font-size:10px;letter-spacing:.22em;max-width:28ch;line-height:1.7}
   .cover h1{font-family:var(--script);font-size:clamp(40px,min(12vw,7.4vh),64px);line-height:1.05;color:var(--ink);white-space:nowrap}
   .cover h1 .amp{font-size:1.05em;margin:0 .1em}
-  .cover .names{font-family:var(--script);font-weight:400;white-space:nowrap;font-size:clamp(34px,min(10.5vw,6.4vh),54px);line-height:1;letter-spacing:0;color:var(--ink);margin-top:4px}
-  .cover .names .amp{font-family:var(--script);font-style:normal;font-size:1em;margin:0 .04em;color:var(--gold-deep)}
+  .cover .names{font-family:var(--script);font-weight:400;white-space:nowrap;font-size:clamp(34px,min(10.5vw,6.4vh),54px);line-height:1.1;letter-spacing:0;color:var(--ink);margin:0;padding-inline:.1em}
+  .cover .names .amp{font-family:var(--script);font-style:normal;font-size:.78em;margin:0 .1em;color:var(--gold-deep)}
+  .cover .doorway{margin-block:clamp(6px,1.4vh,12px) clamp(12px,2.6vh,22px)}
+  .cover .rule{margin-block:0;gap:10px}
+  .cover .rule i{width:clamp(36px,12vw,56px)}
+  .cover .rule b{width:5px;height:5px}
   .cover small{font-family:var(--caps);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;animation:breathe 2.6s ease-in-out infinite}
   @keyframes breathe{50%{opacity:.45}}
   .cover.opening small{animation:none;opacity:0;transition:opacity .4s}
@@ -390,7 +394,8 @@
         <svg class="medal cross" viewBox="0 0 100 130" aria-hidden="true"><use href="#sleeva"/></svg>
       </span>
     </button>
-    <h1 class="names">Paul <span class="amp">&amp;</span> Chithira</h1>
+    <h1 class="names">Paul<span class="amp">&amp;</span>Chithira</h1>
+    <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
     <small>Tap the doors to open</small>
   </div>
   <div class="kasavu flip"></div>
