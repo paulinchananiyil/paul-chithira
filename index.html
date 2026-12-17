@@ -349,11 +349,14 @@
   .fin-orn .cross{width:40px}
   .finale h2{font-size:clamp(28px,7.5vw,38px);line-height:1.15;margin:0}
   .finale h2 .amp{display:block;font-size:1.2em}
-  .fin-arch{position:relative;max-width:26rem;padding:70px 30px 36px;border-radius:50% 50% 8px 8px/150px 150px 8px 8px;
+  .fin-arch{position:relative;width:100%;max-width:24rem;padding:64px clamp(26px,8vw,40px) 40px;justify-items:center;border-radius:50% 50% 8px 8px/150px 150px 8px 8px;
     background:linear-gradient(180deg,#fffaf2,#fbf3e7);box-shadow:0 30px 60px -40px rgba(138,106,31,.55);display:grid;gap:16px}
   .fin-arch::before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(194,154,69,.6);pointer-events:none}
   .fin-arch::after{content:"";position:absolute;inset:8px;border-radius:50% 50% 4px 4px/142px 142px 4px 4px;border:1px solid rgba(194,154,69,.3);pointer-events:none}
-  .fin-arch p{margin:0;font-size:clamp(17px,4.5vw,19px);line-height:1.6;color:var(--ink-soft)}
+  .fin-arch p{margin:0;max-width:26ch;font-size:clamp(17px,4.6vw,19px);line-height:1.6;color:var(--ink-soft);text-wrap:balance}
+  .fin-arch .rule{margin:0 0 4px;gap:8px}
+  .fin-arch .rule i{width:40px}
+  .fin-arch .rule b{width:5px;height:5px}
   .fin-arch p+p{font-style:italic;color:var(--ink)}
   .fin-close{display:grid;justify-items:center;gap:6px;margin-top:10px}
   .fin-love{font-style:italic;font-size:18px;color:var(--gold-deep)}
@@ -535,6 +538,7 @@
       <div class="fin-orn" aria-hidden="true"><svg class="cross" viewBox="0 0 100 130"><use href="#sleeva"/></svg></div>
       <h2>Bless us with <span class="amp">your presence</span></h2>
       <div class="fin-arch">
+        <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
         <p>Your love and blessings have carried us to this moment. As we begin our life together, nothing would mean more than having you beside us.</p>
         <p>Come, share in our joy, and bless our new beginning.</p>
       </div>
