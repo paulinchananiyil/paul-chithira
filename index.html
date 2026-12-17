@@ -914,6 +914,7 @@
   /* Our song plays through a tiny YouTube player.
      If YouTube can't load, the little music box plays instead. */
   const SONG = "2fEflC4nz_M";          // Varnajaalam, karaoke (instrumental) version
+  const SONG_START = 3;                // seconds into the video where the song should begin
   let yt = null, ytReady = false, ytFailed = false, songOn = false, wantSong = false, fadeTimer = null;
   window.onYouTubeIframeAPIReady = () => {
     yt = new YT.Player("ytSong", {
@@ -926,7 +927,7 @@
         onStateChange: e => {
           if (e.data === YT.PlayerState.PLAYING){ songOn = true; musicBtn.setAttribute("aria-pressed", "true"); if (playing) boxStop(); }
           if (e.data === YT.PlayerState.PAUSED){ songOn = false; musicBtn.setAttribute("aria-pressed", "false"); }
-          if (e.data === YT.PlayerState.ENDED){ yt.seekTo(0); yt.playVideo(); }   // play it again
+          if (e.data === YT.PlayerState.ENDED){ yt.seekTo(SONG_START, true); yt.playVideo(); }   // play it again
         }
       }
     });
@@ -938,10 +939,10 @@
     clearTimeout(fadeTimer);
     if (fadeIn){
       // start silently inside the tap (so phones allow sound), then, as the invitation appears,
-      // rewind to the very first note and bring the volume up
+      // jump to the start of the song and bring the volume up
       yt.setVolume(0); yt.playVideo();
-      fadeTimer = setTimeout(() => { yt.seekTo(0, true); yt.setVolume(80); }, 2600);
-    } else { yt.setVolume(80); yt.playVideo(); }
+      fadeTimer = setTimeout(() => { yt.seekTo(SONG_START, true); yt.setVolume(80); }, 2600);
+    } else { yt.setVolume(80); if (yt.getCurrentTime() < SONG_START) yt.seekTo(SONG_START, true); yt.playVideo(); }
   }
   function startMusic(fadeIn){ musicWanted = true; if (!ytFailed) songPlay(fadeIn); else boxStart(); }
   function stopMusic(){ musicWanted = false; wantSong = false; if (ytReady) yt.pauseVideo(); boxStop(); }
